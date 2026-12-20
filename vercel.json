@@ -1,0 +1,144 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "mei.vendaazul.com.br"
+        }
+      ],
+      "destination": "/mei/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "beleza.vendaazul.com.br"
+        }
+      ],
+      "destination": "/beleza/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "ded.vendaazul.com.br"
+        }
+      ],
+      "destination": "/ded/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "pdi.vendaazul.com.br"
+        }
+      ],
+      "destination": "/pdi/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "ingles.vendaazul.com.br"
+        }
+      ],
+      "destination": "/ingles/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "concurseiro.vendaazul.com.br"
+        }
+      ],
+      "destination": "/concurseiro/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "financas.vendaazul.com.br"
+        }
+      ],
+      "destination": "/financas/index.html"
+    },
+    {
+      "source": "/assets/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "mei.vendaazul.com.br"
+        }
+      ],
+      "destination": "/mei/assets/:path*"
+    },
+    {
+      "source": "/assets/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "beleza.vendaazul.com.br"
+        }
+      ],
+      "destination": "/beleza/assets/:path*"
+    },
+    {
+      "source": "/assets/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "ded.vendaazul.com.br"
+        }
+      ],
+      "destination": "/ded/assets/:path*"
+    },
+    {
+      "source": "/assets/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "pdi.vendaazul.com.br"
+        }
+      ],
+      "destination": "/pdi/assets/:path*"
+    },
+    {
+      "source": "/assets/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "ingles.vendaazul.com.br"
+        }
+      ],
+      "destination": "/ingles/assets/:path*"
+    },
+    {
+      "source": "/assets/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "concurseiro.vendaazul.com.br"
+        }
+      ],
+      "destination": "/concurseiro/assets/:path*"
+    },
+    {
+      "source": "/assets/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "financas.vendaazul.com.br"
+        }
+      ],
+      "destination": "/financas/assets/:path*"
+    }
+  ]
+}

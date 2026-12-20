@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Kit PDI — Modelo Completo Editável no Padrão das Escolas Estaduais de MG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Identidade Ecossistema Azul — Premium Dark Mode */
+:root{
+  color-scheme:dark;
+  --bg:#070B12; --surface:#101A2A; --surface2:#0B1220; --line:#22334D;
+  --ink:#F2F7FB; --muted:#A9BAD0; --navy:#7C3AED; --navy2:#131E31;
+  --teal:#14B8A6; --teal-bright:#2DD4BF; --teal-dark:#5EEAD4; --teal-ink:#03211C; --teal-soft:#0B2A27;
+  --purple:#8B5CF6; --purple-light:#C4B5FD; --purple-soft:#211743;
+  --amber:#FBBF24; --amber-bg:#241B08; --amber-line:#5C4712;
+  --red:#FCA5A5; --red-bg:#2B1418;
+  --radius:16px;
+  --shadow:0 18px 44px rgba(0,0,0,.45);
+}
+::selection{background:var(--teal);color:var(--teal-ink)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px;border-radius:6px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.15;letter-spacing:-.02em;margin:0}
+a{color:var(--teal-bright)}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 22px;border-radius:12px;border:0;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;width:100%;transition:.15s}
+@media(min-width:640px){.btn{width:auto}}
+.btn-primary{background:var(--teal);color:var(--teal-ink);box-shadow:0 10px 26px rgba(20,184,166,.28)}
+.btn-primary:hover{background:var(--teal-bright)}
+.btn-outline{background:rgba(255,255,255,.02);color:var(--ink);border:1.5px solid var(--line)}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal-bright)}
+.btn-navy{background:var(--purple);color:#fff}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.section{padding:56px 0}
+@media(min-width:768px){.section{padding:76px 0}}
+
+/* HERO */
+.hero{background:radial-gradient(720px 420px at 88% -10%,rgba(139,92,246,.20),transparent 62%),radial-gradient(820px 480px at -12% 8%,rgba(20,184,166,.16),transparent 60%),linear-gradient(165deg,#0C1526 0%,#070B12 72%);color:#fff;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-inner{padding:36px 0 48px}
+@media(min-width:860px){.hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:56px 0 64px}}
+.hero .pill{background:rgba(20,184,166,.12);color:#5EEAD4;border:1px solid rgba(20,184,166,.45)}
+.hero h1{font-size:36px;font-weight:800;color:#fff;margin:18px 0 14px}
+@media(min-width:640px){.hero h1{font-size:46px}}
+.hero h1 em{font-style:normal;color:#5EEAD4}
+.hero p.lead{font-size:17px;line-height:1.6;color:#C7D5E8;margin:0 0 20px}
+.hero-checks{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.hero-checks li{display:flex;gap:10px;font-size:15px;color:#EAF0F7}
+.hero-checks li b{color:#fff}
+.check{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--teal);color:var(--teal-ink);font-weight:800;display:grid;place-items:center;margin-top:2px}
+.hero-note{font-size:13px;color:#8FA5BF;margin-top:12px}
+.doc-mock{background:#fff;color:#1A2332;border-radius:14px;box-shadow:0 28px 60px rgba(0,0,0,.55);border:1px solid rgba(20,184,166,.35);overflow:hidden;transform:rotate(.4deg)}
+.doc-head{background:#0C1526;color:#fff;padding:14px 16px;border-bottom:3px solid var(--teal)}
+.doc-head strong{font-family:"Sora",sans-serif;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.doc-head span{display:block;font-size:12px;opacity:.85;margin-top:2px}
+.doc-body{padding:16px}
+.doc-body h4{margin:0 0 8px;font-size:13px;color:#1B365D;letter-spacing:.03em;text-transform:uppercase}
+.mini-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:14px}
+.mini-table th,.mini-table td{border:1px solid #D9E1EC;padding:7px 8px;text-align:left}
+.mini-table th{background:#EEF2F7;color:#1B365D}
+.locked{display:flex;gap:8px;flex-wrap:wrap}
+.locked span{font-size:11.5px;font-weight:700;background:#E6F4F1;color:#0A5E51;border:1px solid #BFE9E0;padding:5px 8px;border-radius:999px}
+.doc-foot{padding:12px 16px;background:#FFFBEB;border-top:1px solid #FDE68A;font-size:12.5px;color:#92400E;line-height:1.5}
+
+/* VIDEO */
+.video-slot{padding:0 0 48px}
+.video-frame{position:relative;width:min(340px,88vw);margin:0 auto;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 18px 44px rgba(0,0,0,.38);border:1px solid rgba(20,184,166,.40)}
+.video-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.video-caption{margin:14px auto 0;text-align:center;font-size:15px;color:#C7D5E8;max-width:440px}
+
+/* PAIN */
+.pain-grid{display:grid;gap:14px;margin-top:28px}
+@media(min-width:760px){.pain-grid{grid-template-columns:1fr 1fr 1fr}}
+.pain-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.pain-card .icon{width:42px;height:42px;border-radius:10px;background:var(--red-bg);display:grid;place-items:center;font-size:20px;margin-bottom:12px}
+.pain-card h3{font-size:17px;margin-bottom:6px}
+.pain-card p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* CONTENTS */
+.contents{display:grid;gap:16px;margin-top:28px}
+@media(min-width:760px){.contents{grid-template-columns:1fr 1fr}}
+.content-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.content-card.featured{border:2px solid var(--teal);position:relative;box-shadow:0 14px 36px rgba(20,184,166,.14)}
+.badge{position:absolute;top:-11px;left:18px;background:var(--teal);color:var(--teal-ink);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.content-card h3{font-size:18px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+.content-card p,.content-card li{color:var(--muted);font-size:14.5px}
+.content-card ul{margin:10px 0 0;padding-left:18px}
+.content-card li{margin:5px 0}
+.content-card li::marker{color:var(--teal)}
+
+/* TEAM — PDI DE TODA A EQUIPE */
+.team-section{background:linear-gradient(180deg,#0A1B24,#0B1220);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.team-grid{display:grid;gap:14px;margin-top:28px}
+@media(min-width:760px){.team-grid{grid-template-columns:1fr 1fr 1fr}}
+.team-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.team-card .role-icon{width:46px;height:46px;border-radius:12px;background:var(--teal-soft);display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+.team-card h3{font-size:17px;margin-bottom:4px}
+.team-card .role-sub{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-bright);margin-bottom:10px}
+.team-card p{margin:0;color:var(--muted);font-size:14.5px}
+.team-card ul{margin:10px 0 0;padding-left:18px}
+.team-card li{color:var(--muted);font-size:14.5px;margin:5px 0}
+.team-card li::marker{color:var(--teal)}
+.team-close{margin:22px auto 0;max-width:760px;text-align:center;background:var(--surface);border:2px solid var(--teal);box-shadow:0 14px 36px rgba(20,184,166,.14);border-radius:16px;padding:20px 22px;font-size:16.5px;line-height:1.6}
+.team-close strong{color:var(--teal-dark)}
+
+/* STRUCTURE */
+.struct{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:28px}
+.struct-row{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.struct-row:last-child{border-bottom:0}
+.struct-row:nth-child(even){background:var(--surface2)}
+.num{min-width:58px;height:32px;padding:0 10px;border-radius:999px;background:var(--purple-soft);color:var(--purple-light);border:1px solid rgba(139,92,246,.45);display:grid;place-items:center;font-weight:800;font-size:11.5px;font-family:"Sora",sans-serif;white-space:nowrap}
+.struct-row strong{display:block;font-size:15px}
+.struct-row span{font-size:14px;color:var(--muted)}
+
+/* STEPS */
+.steps{display:grid;gap:14px;margin-top:28px;counter-reset:step}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.step-n{font-family:"Sora",sans-serif;font-size:28px;font-weight:800;color:var(--teal-bright);line-height:1}
+.step h3{font-size:16px;margin:10px 0 6px}
+.step p{margin:0;font-size:14px;color:var(--muted)}
+
+/* WARNING */
+.warn{background:var(--amber-bg);border:1.5px solid var(--amber-line);border-radius:16px;padding:22px}
+.warn h3{color:var(--amber);font-size:18px;margin-bottom:8px}
+.warn p{margin:0;font-size:15px;line-height:1.65}
+.warn p + p{margin-top:8px}
+
+/* FOR WHOM */
+.for-grid{display:grid;gap:16px;margin-top:28px}
+@media(min-width:760px){.for-grid{grid-template-columns:1fr 1fr}}
+.for-card{border-radius:var(--radius);padding:22px;border:1px solid var(--line);background:var(--surface)}
+.for-card.yes{border-color:rgba(20,184,166,.55);background:var(--teal-soft)}
+.for-card h3{font-size:17px;margin-bottom:12px}
+.for-card ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.for-card li{display:flex;gap:9px;font-size:14.5px}
+.for-card li span{flex:0 0 auto}
+
+/* PRICING */
+.pricing{display:grid;gap:18px;margin-top:28px;align-items:stretch}
+@media(min-width:820px){.pricing{grid-template-columns:1fr 1.08fr}}
+.price-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column}
+.price-card.combo{border:2.5px solid var(--purple);background:linear-gradient(180deg,#171233,#101A2A 55%);box-shadow:0 20px 48px rgba(139,92,246,.22);position:relative}
+.price-card.combo .label{color:var(--purple-light)}
+.price-card .label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.price-card h3{font-size:20px;margin:6px 0 4px}
+.price{font-family:"Sora",sans-serif;font-size:44px;font-weight:800;line-height:1;margin:14px 0 4px}
+.price small{font-size:16px;font-weight:600;color:var(--muted)}
+.price-sub{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+.price-card ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:9px;flex:1}
+.price-card li{display:flex;gap:9px;font-size:14.5px}
+.save{display:inline-block;background:var(--teal);color:var(--teal-ink);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.guarantee{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:18px}
+.guarantee .shield{flex:0 0 52px;width:52px;height:52px;border-radius:50%;background:var(--teal-soft);display:grid;place-items:center;font-size:24px}
+.guarantee h3{font-size:17px;margin-bottom:4px}
+.guarantee p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* FAQ */
+.faq{margin-top:28px;display:grid;gap:10px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 18px}
+.faq summary{cursor:pointer;font-weight:700;font-size:15.5px;padding:14px 0;min-height:48px;display:flex;align-items:center;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+
+footer{padding:32px 0 48px;text-align:center;color:var(--muted);font-size:13px}
+.sec-head{max-width:680px}
+.sec-head h2{font-size:28px;font-weight:800}
+@media(min-width:640px){.sec-head h2{font-size:34px}}
+.sec-head p{color:var(--muted);font-size:16px;margin:10px 0 0}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-bright);margin-bottom:10px}
+.sticky-cta{position:sticky;bottom:0;background:rgba(11,18,32,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:20;transform:translateY(110%);transition:transform .25s ease}
+.sticky-cta.show{transform:none}
+@media(prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
+.sticky-cta strong{font-family:"Sora",sans-serif;font-size:18px}
+.sticky-cta span{display:block;font-size:12px;color:var(--muted);font-family:"Public Sans",sans-serif;font-weight:400}
+@media(min-width:860px){.sticky-cta{display:none}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="pill">✦ NO PADRÃO DAS ESCOLAS ESTADUAIS DE MG • CAMPOS 100% EDITÁVEIS</span>
+      <h1>PDI completo, sem começar do zero — e <em>sem medo de devolução e retrabalho</em></h1>
+      <p class="lead">Modelo editável em Arial, estruturado no padrão adotado nas escolas estaduais de Minas Gerais, com exemplo totalmente preenchido, tabelas travadas que não desconfiguram e planilha para controlar todos os PDIs da sua escola. Todos os campos são editáveis, para você adaptar o documento às exigências da sua SRE e da sua rede de ensino.</p>
+      <ul class="hero-checks">
+        <li><span class="check">✓</span><span><b>15 disciplinas × 3 trimestres</b> — planejamento e avaliação já estruturados</span></li>
+        <li><span class="check">✓</span><span><b>Tabelas com largura travada</b> — você digita e a formatação não quebra</span></li>
+        <li><span class="check">✓</span><span><b>Checklist final de conferência</b> + Painel de Controle de todos os PDIs</span></li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="https://pay.hotmart.com/H108813705O?checkoutMode=10" target="_blank" rel="noopener noreferrer">Quero o Kit PDI — R$ 97</a>
+        <a class="btn btn-outline" href="#oferta" style="color:#fff;border-color:rgba(255,255,255,.35)">Ver o Combo R$ 127 ↓</a>
+      </div>
+      <p class="hero-note">Para EEBs, diretores, vice-diretores e secretários de escolas estaduais de Minas Gerais • Garantia incondicional de 7 dias a partir da compra</p>
+    </div>
+    <div class="doc-mock" aria-label="Prévia do documento de PDI">
+      <div class="doc-head"><strong>Plano de Desenvolvimento Individual — PDI</strong><span>Documento editável • Fonte Arial • Estrutura completa</span></div>
+      <div class="doc-body">
+        <h4>I — Dados Institucionais</h4>
+        <table class="mini-table"><tr><th>Cargo</th><th>Responsável</th></tr><tr><td>Direção</td><td>[ nome fictício — substitua ]</td></tr><tr><td>Especialista (EEB)</td><td>[ nome fictício — substitua ]</td></tr><tr><td>Professor(a) de Apoio</td><td>[ nome fictício — substitua ]</td></tr></table>
+        <h4>IX — Planejamento por Trimestre</h4>
+        <table class="mini-table"><tr><th>Disciplina</th><th>1º Trim.</th><th>2º Trim.</th><th>3º Trim.</th></tr><tr><td>Língua Portuguesa</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Matemática</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>+ 13 disciplinas</td><td>✓</td><td>✓</td><td>✓</td></tr></table>
+        <div class="locked"><span>🔒 Colunas iguais — 4,5 cm</span><span>🔒 Layout fixo</span><span>A4 • Margens 1,5 cm</span></div>
+      </div>
+      <div class="doc-foot"><strong>Atenção:</strong> todos os nomes e dados do exemplo são <strong>totalmente fictícios</strong>. Apague e substitua pelos dados reais do estudante atendido.</div>
+    </div>
+  </div>
+  <!-- Vídeo de vendas -->
+  <div class="wrap video-slot">
+    <div class="video-frame">
+      <video controls playsinline preload="metadata" poster="assets/video-kit-pdi-poster.jpg" aria-label="Vídeo de apresentação do Kit PDI">
+        <source src="assets/video-kit-pdi.mp4" type="video/mp4">
+        Seu navegador não conseguiu carregar o vídeo de apresentação.
+      </video>
+    </div>
+    <p class="video-caption">Assista: em 50 segundos, como montar o PDI completo sem começar do zero — e sem medo de devolução.</p>
+  </div>
+</header>
+
+<!-- DOR -->
+<section class="section" style="padding-bottom:8px">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker">A dor de quem faz PDI</div><h2>Você reconhece alguma dessas situações?</h2><p>Se você é EEB, sabe: o PDI é o documento que mais consome tempo — e o que mais volta para ajuste.</p></div>
+    <div class="pain-grid">
+      <div class="pain-card"><div class="icon">↩️</div><h3>Medo da devolução</h3><p>Falta um campo, uma tabela está incompleta ou a avaliação não traz o grau de autonomia — e o PDI volta para refazer tudo de novo.</p></div>
+      <div class="pain-card"><div class="icon">⏳</div><h3>Horas montando do zero</h3><p>15 disciplinas, 3 trimestres, planejamento + avaliação por disciplina. Começar de uma página em branco leva dias, não horas.</p></div>
+      <div class="pain-card"><div class="icon">💥</div><h3>Tabela que desconfigura</h3><p>Você digita um texto maior e a coluna estica, a tabela quebra e o documento inteiro desmonta. É a queixa nº 1 de quem preenche PDI.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VEM DENTRO -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker">O que vem dentro</div><h2>Tudo pronto para copiar, preencher e enviar</h2><p>Não é um modelo solto de internet. É a estrutura completa do PDI no padrão adotado nas escolas estaduais de Minas Gerais, organizada para você trocar os dados — e, como todos os campos são editáveis, você adapta o documento às exigências da sua SRE e da sua rede de ensino.</p></div>
+    <div class="contents">
+      <div class="content-card featured"><span class="badge">Principal</span><h3>📄 Modelo completo de PDI editável</h3><p>Documento em <strong>Arial</strong>, pronto no Google Docs/Word, com todas as seções na ordem do padrão adotado nas escolas estaduais de MG:</p><ul><li>Dados Institucionais com tabela de responsáveis</li><li>Dados do Estudante e Histórico de Escolarização</li><li>Limites e Agressividade</li><li>Aspectos Psicomotores e Pedagógicos/Cognitivos</li><li>Comunicação e Linguagem</li><li>Planejamento por trimestre — <strong>15 disciplinas × 3 trimestres</strong></li><li>Avaliação por trimestre com grau de autonomia e diagnóstico pedagógico</li></ul></div>
+      <div class="content-card"><h3>👀 Exemplo completo preenchido</h3><p>Um PDI inteiro preenchido de ponta a ponta, para você ver exatamente como cada campo fica pronto — e usar como referência ao preencher o seu.</p><ul><li>Relatório pedagógico descritivo final</li><li>Nota de correção de rumos e intervenção pedagógica</li><li>Dados 100% fictícios (veja o aviso abaixo)</li></ul></div>
+      <div class="content-card"><h3>📊 Painel de Controle de PDIs</h3><p>Planilha para acompanhar <strong>todos os PDIs da escola</strong> em um só lugar e nunca mais perder um prazo:</p><ul><li>Status por estudante, turma e etapa do PDI</li><li>Indicadores: concluídos, pendentes e em revisão</li><li>Visão rápida para responder à inspeção e à supervisão escolar</li></ul></div>
+      <div class="content-card"><h3>🧰 Banco de apoio para preencher rápido</h3><ul><li><strong>Modelos curtos de trajetória</strong> escolar prontos para adaptar</li><li><strong>Banco de frases por perfil</strong> do estudante</li><li><strong>Adequações por área do CRMG</strong> — Linguagens, Matemática, Ciências da Natureza e Ciências Humanas</li><li><strong>Checklist final</strong> para conferir tudo antes de entregar o PDI</li></ul></div>
+    </div>
+    <div style="margin-top:16px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start"><span style="font-size:22px">🔒</span><p style="margin:0;font-size:15px"><strong>Tabelas travadas, de verdade:</strong> A4 com margens de 1,5 cm (18 cm úteis), layout fixo e colunas do planejamento todas iguais, com 4,5 cm. Ao digitar, o texto quebra dentro da célula e a linha cresce para baixo — a coluna <strong>não</strong> alarga e o documento não desconfigura.</p></div>
+  </div>
+</section>
+
+<!-- PDI É DE TODA A EQUIPE -->
+<section class="section team-section" style="padding-top:48px;padding-bottom:48px">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker">Um documento, toda a equipe</div><h2>O PDI não é só do especialista — todos preenchem, cada um na sua parte</h2><p>O PDI é um documento pedagógico construído a muitas mãos. Cada profissional que atende o estudante registra a parte que acompanha — é assim que o documento fica completo, fiel à realidade do aluno e pronto para ser entregue sem retrabalho.</p></div>
+    <div class="team-grid">
+      <div class="team-card"><div class="role-icon">🧭</div><h3>Especialista em Educação Básica (EEB)</h3><div class="role-sub">A parte inicial do documento</div><p>É quem abre, organiza e coordena o PDI. Preenche a base sobre a qual toda a equipe trabalha:</p><ul><li>Dados do estudante e dados institucionais</li><li>Entrevista com a família</li><li>Histórico de escolarização</li><li>Avaliações de aspectos — psicomotores, pedagógicos/cognitivos, comunicação e linguagem, limites e comportamento</li></ul></div>
+      <div class="team-card"><div class="role-icon">📚</div><h3>Professor regente</h3><div class="role-sub">Cada disciplina, cada trimestre</div><p>Cada professor regente preenche a parte da matéria que leciona — ninguém conhece melhor o desempenho do estudante na sua disciplina:</p><ul><li>Planejamento por trimestre da sua disciplina</li><li>Avaliação por trimestre, com grau de autonomia</li><li>Diagnóstico pedagógico e correção de rumos da matéria</li></ul></div>
+      <div class="team-card"><div class="role-icon">🤝</div><h3>Professor de apoio</h3><div class="role-sub">Quem acompanha o aluno de perto</div><p>O professor de apoio, que acompanha o estudante no dia a dia da sala de aula, preenche a sua parte do documento:</p><ul><li>Observações do acompanhamento diário</li><li>Estratégias e recursos de apoio utilizados</li><li>Registro da evolução e das necessidades do estudante</li></ul></div>
+    </div>
+    <div class="team-close"><strong>O PDI é um trabalho em equipe:</strong> um único documento que serve para toda a equipe que atende o estudante — especialista, professores regentes e professores de apoio. Com o modelo certo, cada um sabe exatamente o que preencher, e o documento chega completo.</div>
+  </div>
+</section>
+
+<!-- ESTRUTURA -->
+<section class="section" style="background:var(--surface2);padding-top:48px;padding-bottom:48px">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker">Estrutura completa</div><h2>As seções do PDI, na ordem completa do documento</h2></div>
+    <div class="struct">
+      <div class="struct-row"><div class="num">I–II</div><div><strong>Dados Institucionais + Dados do Estudante</strong><span>Tabela de responsáveis por cargo, identificação completa e informações da família.</span></div></div>
+      <div class="struct-row"><div class="num">III</div><div><strong>Histórico de Escolarização</strong><span>Trajetória do estudante, com modelos curtos prontos para adaptar por etapa.</span></div></div>
+      <div class="struct-row"><div class="num">IV–V</div><div><strong>Limites e Agressividade • Comunicação e Linguagem</strong><span>Campos estruturados para registrar comportamento, comunicação e linguagem.</span></div></div>
+      <div class="struct-row"><div class="num">VI–VIII</div><div><strong>Aspectos Psicomotores e Pedagógicos/Cognitivos</strong><span>Tabelas completas de avaliação das áreas, prontas para marcar e descrever.</span></div></div>
+      <div class="struct-row"><div class="num">IX</div><div><strong>Planejamento + Avaliação por Trimestre</strong><span>15 disciplinas × 3 trimestres, com grau de autonomia, diagnóstico pedagógico e correção de rumos.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker">Como funciona</div><h2>Do download ao PDI pronto em 4 passos</h2></div>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><h3>Faça uma cópia</h3><p>Abra o documento, faça sua cópia editável e guarde o original intacto como modelo.</p></div>
+      <div class="step"><div class="step-n">2</div><h3>Apague o fictício</h3><p>Apague todos os nomes e dados do exemplo e substitua pelos dados reais do estudante atendido.</p></div>
+      <div class="step"><div class="step-n">3</div><h3>Preencha com apoio</h3><p>Use o banco de frases, as adequações do CRMG e o exemplo preenchido para ganhar velocidade.</p></div>
+      <div class="step"><div class="step-n">4</div><h3>Confira e envie</h3><p>Passe pelo checklist final, registre no Painel de Controle e entregue sem pendências.</p></div>
+    </div>
+    <div class="warn" style="margin-top:22px">
+      <h3>⚠ Aviso importante — leia antes de usar</h3>
+      <p><strong>Todos os nomes e dados do exemplo são totalmente fictícios</strong> — estudante, familiares, professores, escola, endereço e datas foram criados apenas para demonstrar o preenchimento. <strong>Apague tudo e substitua pelos dados reais do estudante que você atende.</strong></p>
+      <p>Nunca copie diagnósticos do exemplo e <strong>não invente laudo, diagnóstico ou medicamento</strong>: registre somente informações verdadeiras e documentadas do estudante.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM É -->
+<section class="section" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker">Para quem é</div><h2>Feito para quem responde pelo PDI na escola</h2></div>
+    <div class="for-grid">
+      <div class="for-card yes"><h3>✓ É para você se…</h3><ul><li><span>✓</span>Você é EEB, diretor(a), vice-diretor(a) ou secretário(a) em escola pública</li><li><span>✓</span>Precisa elaborar PDIs completos e quer um modelo estruturado, editável, para adaptar às exigências da sua SRE e da sua rede</li><li><span>✓</span>Perde horas montando o documento do zero a cada estudante</li><li><span>✓</span>Já teve PDI devolvido por campo faltando ou tabela incompleta</li><li><span>✓</span>Precisa controlar prazos e status de vários PDIs ao mesmo tempo</li></ul></div>
+      <div class="for-card"><h3>Não é para você se…</h3><ul><li><span>—</span>Você procura um PDI já preenchido com dados de um estudante real (o exemplo é 100% fictício, por segurança)</li><li><span>—</span>Sua rede usa um modelo próprio totalmente diferente da estrutura deste kit e não permite adaptações</li><li><span>—</span>Você espera que o documento se preencha sozinho — ele agiliza, mas quem conhece o estudante é você</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="section" id="oferta" style="background:var(--surface2)">
+  <div class="wrap">
+    <div class="sec-head" style="text-align:center;margin:0 auto"><div class="kicker">Oferta</div><h2>Escolha como quer começar</h2><p>Preços de lançamento definidos. O acesso é imediato após a confirmação do pagamento pela Hotmart.</p></div>
+    <div class="pricing">
+      <div class="price-card">
+        <div class="label">Kit PDI</div><h3>Kit Gestão Ágil + Modelos de PDI</h3>
+        <div class="price">R$ 97<small> à vista</small></div><div class="price-sub">Pagamento único • Sem mensalidade</div>
+        <ul><li><span>✓</span>Modelo completo de PDI editável (Arial, tabelas travadas)</li><li><span>✓</span>Exemplo completo preenchido — dados fictícios</li><li><span>✓</span>15 disciplinas × 3 trimestres (planejamento + avaliação)</li><li><span>✓</span>Painel de Controle de PDIs da escola</li><li><span>✓</span>Banco de frases, adequações CRMG e modelos de trajetória</li><li><span>✓</span>Checklist final de conferência</li></ul>
+        <a class="btn btn-outline" href="https://pay.hotmart.com/H108813705O?checkoutMode=10" target="_blank" rel="noopener noreferrer">Quero só o Kit PDI</a>
+      </div>
+      <div class="price-card combo">
+        <span class="badge" style="background:var(--purple);color:#fff">Mais completo</span>
+        <div class="label">Combo EEB Completo</div><h3>PDI + Auditoria DED-MG</h3>
+        <div class="price">R$ 127<small> à vista</small></div><div class="price-sub">Os dois kits separados somam R$ 164 <span class="save">Economize R$ 37</span></div>
+        <ul><li><span>✓</span><strong>Tudo do Kit PDI</strong> (modelo, exemplo, painel, banco de frases e checklist)</li><li><span>✓</span><strong>Sistema Automatizado de Auditoria DED-MG</strong> — matriz comercial para qualquer escola de MG</li><li><span>✓</span>Calendário automático que valida os 200 dias letivos</li><li><span>✓</span>Calculadora de aulas exatas por professor e turma</li><li><span>✓</span>Auditoria com status automático e mensagem pronta para WhatsApp</li><li><span>✓</span>Diário de correções para cobrar lançamentos no DED</li></ul>
+        <a class="btn btn-primary" href="https://pay.hotmart.com/H108813705O?checkoutMode=10" target="_blank" rel="noopener noreferrer">Quero o Combo Completo — R$ 127</a>
+        <p style="text-align:center;font-size:13px;color:var(--muted);margin:12px 0 0">Ideal para quem fecha o DED e responde pelos PDIs da mesma escola.</p>
+      </div>
+    </div>
+    <div class="guarantee"><div class="shield">🛡️</div><div><h3>Garantia incondicional de 7 dias</h3><p>Sua compra tem 7 dias de garantia incondicional a partir da compra: se o kit não for o que você esperava, basta pedir o reembolso total pela Hotmart dentro do prazo — sem perguntas e sem burocracia.</p></div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="wrap" style="max-width:760px">
+    <div class="sec-head"><div class="kicker">Dúvidas frequentes</div><h2>Perguntas de quem também é EEB</h2></div>
+    <div class="faq">
+      <details><summary>O modelo serve para a minha SRE ou para a minha rede?</summary><p>O modelo foi estruturado no padrão adotado nas escolas estaduais de Minas Gerais: Dados Institucionais com tabela de responsáveis, Dados do Estudante, Histórico, Limites e Agressividade, Aspectos Psicomotores e Pedagógicos/Cognitivos, Comunicação e Linguagem, Planejamento e Avaliação por trimestre. Todos os campos são editáveis, justamente para você adaptar o documento às exigências da sua SRE e da sua rede de ensino. Como cada SRE e cada rede podem pedir ajustes próprios, confira os campos do modelo em relação ao que a sua equipe de acompanhamento solicita antes de entregar — o kit, por si só, não garante aceitação em nenhuma SRE ou rede específica.</p></details>
+      <details><summary>As tabelas desconfiguram quando eu digito?</summary><p>Não. As tabelas foram travadas em layout fixo: A4, margens de 1,5 cm e colunas do planejamento todas com 4,5 cm. Ao digitar, o texto quebra dentro da célula e a linha cresce para baixo, sem alargar a coluna. Só evite arrastar as bordas da coluna com o mouse no Google Docs, pois o próprio editor redistribui nesse caso.</p></details>
+      <details><summary>Os dados do exemplo são de um aluno real?</summary><p>Não. Todos os nomes e dados do exemplo são totalmente fictícios, criados apenas para demonstrar o preenchimento. Você deve apagar tudo e substituir pelos dados reais do estudante atendido — sem inventar laudo, diagnóstico ou medicamento.</p></details>
+      <details><summary>Como recebo o kit após a compra?</summary><p>O acesso é liberado pela Hotmart logo após a confirmação do pagamento, com os links dos arquivos editáveis (documento + planilha) para você fazer sua cópia e começar a usar.</p></details>
+      <details><summary>Qual a diferença do Combo para o Kit PDI sozinho?</summary><p>O Combo inclui, além de tudo do Kit PDI, o Sistema Automatizado de Auditoria DED-MG: a planilha que calcula as aulas exatas de cada professor, aponta divergências no DED e gera a mensagem pronta para cobrar a correção no WhatsApp. Separados, os dois somam R$ 164; no Combo, saem por R$ 127.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia incondicional a partir da compra: basta solicitar o reembolso pela Hotmart dentro do prazo e o valor será devolvido integralmente.</p></details>
+    </div>
+    <div style="text-align:center;margin-top:36px">
+      <h3 style="font-size:24px;margin-bottom:10px">Seu próximo PDI não precisa começar de uma página em branco.</h3>
+      <p style="color:var(--muted);margin:0 0 18px">Modelo certo, tabelas travadas e checklist final — é só preencher e enviar.</p>
+      <a class="btn btn-primary" href="https://pay.hotmart.com/H108813705O?checkoutMode=10" target="_blank" rel="noopener noreferrer">Garantir meu Kit PDI — R$ 97</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Kit Gestão Ágil e Modelos Editáveis de PDI • Produto digital educacional para profissionais de escolas estaduais de Minas Gerais, com modelo editável para adaptar às exigências da sua SRE e da sua rede de ensino.<br>Exemplo com dados 100% fictícios. Este produto não possui vínculo oficial com nenhuma secretaria de educação ou órgão público.</div></footer>
+
+<div class="sticky-cta"><div><strong>R$ 97</strong><span>Kit PDI • Combo R$ 127</span></div><a class="btn btn-primary" href="https://pay.hotmart.com/H108813705O?checkoutMode=10" target="_blank" rel="noopener noreferrer" style="width:auto;padding:12px 18px;min-height:48px">Quero o kit</a></div>
+
+<script>
+var stickyCta=document.querySelector('.sticky-cta');
+function toggleSticky(){if(window.scrollY>560){stickyCta.classList.add('show');}else{stickyCta.classList.remove('show');}}
+window.addEventListener('scroll',toggleSticky,{passive:true});
+toggleSticky();
+</script>
+</body>
+</html>

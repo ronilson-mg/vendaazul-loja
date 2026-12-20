@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Kit Concurseiro: Guia de Método em PDF de 16 páginas + Planilha de Estudos editável com 8 abas. Priorize pelo peso do edital, revise no tempo certo e treine com questões.">
+<link rel="icon" href="data:,">
+<title>Kit Concurseiro — Guia de Método + Planilha de Estudos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05080d; --bg2:#090e16; --surface:#0f1622; --surface2:#131d2c; --surface3:#182437;
+  --line:rgba(148,178,214,.16); --line2:rgba(148,178,214,.28);
+  --text:#f4f7fb; --ice:#dbe6f2; --muted:#a7b4c6; --muted2:#7f8ea3;
+  --teal:#14b8a6; --teal-bright:#2dd4bf; --teal-dark:#0b3b36;
+  --purple:#8b5cf6; --purple-soft:#a78bfa;
+  --danger:#fb7185;
+  --radius:20px;
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  overflow-x:hidden;
+}
+h1,h2,h3{font-family:"Sora","Manrope",sans-serif;line-height:1.14;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+section{padding:84px 0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--teal-bright);
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--teal);border-radius:2px}
+.sec-head{max-width:760px;margin-bottom:44px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head.center .eyebrow::after{content:"";width:26px;height:2px;background:var(--teal);border-radius:2px}
+.sec-head h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;margin:14px 0 14px}
+.sec-head p{color:var(--muted);font-size:18px}
+.hl{color:var(--teal-bright)}
+.hl-purple{color:var(--purple-soft)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(180deg,#1cc9b4,var(--teal));color:#03211d;
+  font-weight:800;font-size:17px;text-decoration:none;text-align:center;
+  padding:17px 30px;border-radius:14px;border:0;cursor:pointer;min-height:56px;
+  box-shadow:0 12px 32px rgba(20,184,166,.32),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 18px 40px rgba(20,184,166,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn:active{transform:translateY(0)}
+.btn svg{flex:none}
+.btn-note{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+.btn-note span{display:inline-flex;align-items:center;gap:6px}
+.btn-note svg{color:var(--teal-bright);flex:none}
+
+/* ---------- top strip ---------- */
+.topstrip{
+  background:linear-gradient(90deg,#0b2e2a,#10203a 55%,#241547);
+  border-bottom:1px solid var(--line);text-align:center;
+  font-size:14px;font-weight:700;color:var(--ice);padding:10px 16px;
+}
+.topstrip strong{color:var(--teal-bright)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;padding:72px 0 84px;overflow:hidden;
+  background:
+    radial-gradient(720px 460px at 88% -10%,rgba(139,92,246,.20),transparent 62%),
+    radial-gradient(820px 520px at -12% 8%,rgba(20,184,166,.16),transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg));
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;
+  border:1px solid rgba(45,212,191,.4);background:rgba(20,184,166,.1);
+  font-size:13.5px;font-weight:800;color:var(--teal-bright);letter-spacing:.02em;
+}
+.hero h1{font-size:clamp(36px,5.4vw,58px);font-weight:800;margin:22px 0 20px}
+.hero .sub{font-size:19px;color:var(--muted);max-width:560px}
+.hero .sub strong{color:var(--ice)}
+.hero-cta{margin-top:32px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.price-line{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.price-line .from{color:var(--muted2);text-decoration:line-through;font-size:18px;font-weight:700}
+.price-line .to{font-family:"Sora",sans-serif;font-size:34px;font-weight:800;color:#fff}
+.price-line .off{
+  background:rgba(139,92,246,.2);border:1px solid rgba(167,139,250,.45);color:var(--purple-soft);
+  font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;
+}
+
+/* product mockup */
+.mock{position:relative;padding:8px 0 34px}
+.sheet{
+  margin-left:72px;
+  background:linear-gradient(180deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;
+}
+.sheet-bar{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.dot{width:11px;height:11px;border-radius:50%}
+.sheet-bar .title{margin-left:8px;font-size:13.5px;font-weight:800;color:var(--ice)}
+.sheet-bar .tag{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--teal-bright);border:1px solid rgba(45,212,191,.4);padding:3px 9px;border-radius:999px}
+.sheet-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:14px 16px 4px}
+.sheet-tabs span{
+  font-size:12px;font-weight:700;color:var(--muted);padding:6px 11px;border-radius:8px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);
+}
+.sheet-tabs span.on{background:rgba(20,184,166,.16);border-color:rgba(45,212,191,.5);color:var(--teal-bright)}
+.sheet-body{padding:16px}
+.sheet-body .cap{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);margin-bottom:12px}
+.prio{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);margin-bottom:10px}
+.prio .name{font-weight:800;font-size:15px}
+.prio .meta{font-size:13px;color:var(--muted)}
+.pill{font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.pill.alta{background:rgba(20,184,166,.16);color:var(--teal-bright);border:1px solid rgba(45,212,191,.45)}
+.pill.media{background:rgba(139,92,246,.16);color:var(--purple-soft);border:1px solid rgba(167,139,250,.45)}
+.pill.baixa{background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--line)}
+.bar{grid-column:1/-1;height:7px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--teal-bright))}
+.bar.purple i{background:linear-gradient(90deg,var(--purple),var(--purple-soft))}
+.guide-card{
+  position:absolute;left:-14px;bottom:0;width:196px;border-radius:14px;padding:18px;
+  background:linear-gradient(160deg,#123b3a,#0d1b2e 62%,#2a1a52);
+  border:1px solid rgba(45,212,191,.4);box-shadow:var(--shadow);transform:rotate(-3deg);
+}
+.guide-card .k{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--teal-bright);text-transform:uppercase}
+.guide-card .t{font-family:"Sora",sans-serif;font-weight:800;font-size:21px;line-height:1.2;margin:8px 0 6px}
+.guide-card .d{font-size:13px;color:var(--muted);line-height:1.45}
+.guide-card .pages{margin-top:12px;display:inline-block;font-size:12px;font-weight:800;background:rgba(255,255,255,.08);border:1px solid var(--line2);padding:4px 10px;border-radius:999px}
+
+/* trust strip */
+.trust{border-block:1px solid var(--line);background:var(--bg2);padding:26px 0}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.trust-item{display:flex;gap:13px;align-items:flex-start}
+.trust-item .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(20,184,166,.12);border:1px solid rgba(45,212,191,.35);color:var(--teal-bright)}
+.trust-item b{display:block;font-size:15.5px;line-height:1.3}
+.trust-item span{font-size:13.5px;color:var(--muted);line-height:1.45;display:block;margin-top:2px}
+
+/* ---------- pain ---------- */
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pain-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px}
+.pain-card .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.32);color:var(--danger);margin-bottom:18px}
+.pain-card h3{font-size:20px;margin-bottom:10px}
+.pain-card p{color:var(--muted);font-size:16px}
+.pain-foot{
+  margin-top:34px;text-align:center;font-size:clamp(19px,2.6vw,24px);font-weight:700;color:var(--ice);
+  max-width:820px;margin-inline:auto;line-height:1.45;
+}
+.pain-foot .hl{font-weight:800}
+
+/* ---------- receive ---------- */
+.receive{background:linear-gradient(180deg,var(--bg),var(--bg2) 18%,var(--bg2) 82%,var(--bg))}
+.receive-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.product-card{
+  background:linear-gradient(180deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2);border-radius:24px;padding:34px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;
+}
+.product-card .kind{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--purple-soft)}
+.product-card.teal .kind{color:var(--teal-bright)}
+.product-card h3{font-size:27px;margin:10px 0 10px}
+.product-card>p{color:var(--muted);margin-bottom:22px}
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.check-list li{display:flex;gap:11px;align-items:flex-start;font-size:16px;color:var(--ice)}
+.check-list svg{flex:none;margin-top:3px;color:var(--teal-bright)}
+.check-list b{color:#fff}
+.product-card .foot{margin-top:auto;padding-top:24px;font-size:14.5px;color:var(--muted);border-top:1px solid var(--line)}
+
+/* tabs explorer */
+.tabs-explorer{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:34px}
+.tabs-explorer h3{font-size:23px;margin-bottom:8px}
+.tabs-explorer>p{color:var(--muted);margin-bottom:24px;max-width:720px}
+.tab-btns{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px}
+.tab-btn{
+  appearance:none;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--muted);
+  font:inherit;font-size:14.5px;font-weight:800;padding:11px 17px;border-radius:999px;cursor:pointer;min-height:44px;
+  transition:all .16s ease;
+}
+.tab-btn:hover{color:#fff;border-color:rgba(45,212,191,.55)}
+.tab-btn[aria-selected="true"]{background:rgba(20,184,166,.16);border-color:rgba(45,212,191,.6);color:var(--teal-bright)}
+.tab-panel{
+  border:1px solid var(--line);border-radius:16px;padding:26px 28px;
+  background:linear-gradient(135deg,rgba(20,184,166,.07),rgba(139,92,246,.07));
+  min-height:132px;
+}
+.tab-panel .num{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-bright)}
+.tab-panel h4{font-family:"Sora",sans-serif;font-size:21px;margin:8px 0 8px}
+.tab-panel p{color:var(--muted);max-width:760px}
+
+/* ---------- pillars ---------- */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative}
+.pillar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;position:relative}
+.pillar .n{
+  font-family:"Sora",sans-serif;font-size:15px;font-weight:800;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(20,184,166,.14);border:1px solid rgba(45,212,191,.5);color:var(--teal-bright);
+  margin-bottom:20px;
+}
+.pillar:nth-child(2) .n{background:rgba(139,92,246,.14);border-color:rgba(167,139,250,.5);color:var(--purple-soft)}
+.pillar h3{font-size:21px;margin-bottom:10px}
+.pillar p{color:var(--muted);font-size:16px}
+.pillar .where{margin-top:18px;font-size:13.5px;font-weight:800;color:var(--ice);display:flex;gap:8px;align-items:center}
+.pillar .where svg{color:var(--teal-bright);flex:none}
+.loop-note{
+  margin-top:26px;border:1px dashed rgba(45,212,191,.45);border-radius:16px;padding:22px 26px;
+  text-align:center;color:var(--ice);font-size:16.5px;background:rgba(20,184,166,.05);
+}
+.loop-note b{color:var(--teal-bright)}
+
+/* ---------- who ---------- */
+.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.who-card{border-radius:24px;padding:34px;border:1px solid var(--line);background:var(--surface)}
+.who-card.yes{border-color:rgba(45,212,191,.4);background:linear-gradient(180deg,rgba(20,184,166,.08),var(--surface) 55%)}
+.who-card.no{border-color:rgba(251,113,133,.3)}
+.who-card h3{font-size:23px;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.who-card h3 .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.who-card.yes h3 .ic{background:rgba(20,184,166,.16);color:var(--teal-bright)}
+.who-card.no h3 .ic{background:rgba(251,113,133,.12);color:var(--danger)}
+.who-card ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.who-card li{display:flex;gap:11px;align-items:flex-start;color:var(--ice);font-size:16px}
+.who-card li svg{flex:none;margin-top:3px}
+.who-card.yes li svg{color:var(--teal-bright)}
+.who-card.no li svg{color:var(--danger)}
+
+/* ---------- price ---------- */
+.price-sec{background:radial-gradient(760px 480px at 50% 0%,rgba(20,184,166,.13),transparent 65%),linear-gradient(180deg,var(--bg),var(--bg2))}
+.price-card{
+  max-width:680px;margin-inline:auto;text-align:center;
+  background:linear-gradient(180deg,var(--surface2),var(--surface));
+  border:1px solid rgba(45,212,191,.45);border-radius:28px;padding:46px 40px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.price-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--teal),var(--purple))}
+.price-card .kit-name{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-bright)}
+.price-card h2{font-size:clamp(27px,4vw,36px);margin:12px 0 8px}
+.price-card .desc{color:var(--muted);max-width:480px;margin-inline:auto}
+.big-price{display:flex;align-items:baseline;justify-content:center;gap:14px;margin:28px 0 4px;flex-wrap:wrap}
+.big-price .from{font-size:21px;color:var(--muted2);text-decoration:line-through;font-weight:700}
+.big-price .to{font-family:"Sora",sans-serif;font-size:clamp(52px,9vw,72px);font-weight:800;line-height:1}
+.big-price .to small{font-size:.42em;font-weight:700;color:var(--ice)}
+.price-card .anchor-note{color:var(--purple-soft);font-weight:800;font-size:15px}
+.includes{text-align:left;max-width:440px;margin:30px auto 32px;display:grid;gap:12px;list-style:none;padding:0}
+.includes li{display:flex;gap:11px;align-items:flex-start;color:var(--ice);font-size:16px}
+.includes svg{flex:none;margin-top:3px;color:var(--teal-bright)}
+.price-card .btn{width:100%;font-size:18px;padding:19px 28px}
+.pay-row{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:22px}
+.pay-row span{font-size:13.5px;font-weight:800;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:7px 15px;background:rgba(255,255,255,.03)}
+.secure-note{margin-top:18px;font-size:14px;color:var(--muted2);display:flex;align-items:center;justify-content:center;gap:8px}
+.secure-note svg{color:var(--teal-bright)}
+
+/* ---------- guarantee ---------- */
+.guarantee{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;max-width:880px;margin-inline:auto;
+  background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:38px 40px}
+.shield{
+  width:118px;height:118px;border-radius:50%;display:grid;place-items:center;text-align:center;flex:none;
+  background:radial-gradient(circle at 50% 35%,rgba(45,212,191,.25),rgba(20,184,166,.07) 70%);
+  border:2px solid rgba(45,212,191,.55);color:var(--teal-bright);
+}
+.shield .big{font-family:"Sora",sans-serif;font-size:34px;font-weight:800;line-height:1;color:#fff}
+.shield .small{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+.guarantee h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:10px}
+.guarantee p{color:var(--muted)}
+.guarantee p b{color:var(--ice)}
+
+/* ---------- faq ---------- */
+.faq{max-width:820px;margin-inline:auto;display:grid;gap:12px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.faq summary{
+  cursor:pointer;list-style:none;padding:20px 24px;font-weight:800;font-size:16.5px;color:var(--ice);
+  display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .chev{flex:none;color:var(--teal-bright);transition:transform .2s ease}
+.faq details[open ] summary .chev{transform:rotate(180deg)}
+.faq .a{padding:0 24px 22px;color:var(--muted)}
+.faq .a b{color:var(--ice)}
+
+/* ---------- final ---------- */
+.final{
+  text-align:center;position:relative;overflow:hidden;
+  background:
+    radial-gradient(700px 420px at 50% 115%,rgba(139,92,246,.22),transparent 65%),
+    radial-gradient(700px 420px at 50% -20%,rgba(20,184,166,.16),transparent 65%),
+    var(--bg2);
+  border-top:1px solid var(--line);
+}
+.final h2{font-size:clamp(30px,4.6vw,46px);max-width:780px;margin:0 auto 16px}
+.final p{color:var(--muted);font-size:18px;max-width:620px;margin:0 auto 32px}
+.final .btn-note{justify-content:center;margin-top:18px}
+
+footer{padding:34px 0 110px;border-top:1px solid var(--line);background:var(--bg)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer p{font-size:13.5px;color:var(--muted2);max-width:760px}
+
+/* sticky mobile cta */
+.sticky-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;
+  padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(7,11,18,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line2);
+  align-items:center;gap:14px;
+}
+.sticky-cta .p{line-height:1.2}
+.sticky-cta .p .from{display:block;font-size:12.5px;color:var(--muted2);text-decoration:line-through;font-weight:700}
+.sticky-cta .p .to{font-family:"Sora",sans-serif;font-size:23px;font-weight:800}
+.sticky-cta .btn{flex:1;padding:15px 18px;font-size:16px;min-height:52px}
+
+/* content is always visible; no entrance hiding */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .hero .sub{max-width:none}
+  .mock{max-width:560px}
+  .trust-grid{grid-template-columns:1fr 1fr}
+  .pain-grid,.pillars{grid-template-columns:1fr}
+  .receive-grid,.who-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding:60px 0}
+  .wrap{width:calc(100% - 32px)}
+  .hero{padding:46px 0 64px}
+  .hero-cta .btn{width:100%}
+  .sheet{margin-left:44px}
+  .guide-card{width:160px;left:0;padding:15px}
+  .guide-card .t{font-size:18px}
+  .mock{padding-bottom:56px}
+  .product-card,.tabs-explorer,.who-card{padding:26px 22px}
+  .tab-panel{padding:22px}
+  .price-card{padding:38px 24px}
+  .guarantee{grid-template-columns:1fr;text-align:center;justify-items:center;padding:32px 24px}
+  .sticky-cta{display:flex}
+  footer{padding-bottom:150px}
+}
+</style>
+</head>
+<body>
+
+<div class="topstrip">Guia de Método + Planilha de Estudos &nbsp;·&nbsp; de <s>R$ 67</s> por <strong>R$ 47</strong> &nbsp;·&nbsp; garantia de 7 dias</div>
+
+<!-- ============ HERO / ATENÇÃO ============ -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-badge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Kit Concurseiro · Guia + Planilha
+      </span>
+      <h1>Estude o que <span class="hl">mais pesa</span>. Revise antes de esquecer. Treine até acertar.</h1>
+      <p class="sub">Um método direto para organizar sua preparação: <strong>leia o edital, priorize pelo peso de cada matéria</strong>, monte seu ciclo de estudos e avance com resumo, revisões e questões em massa — sem depender de motivação.</p>
+      <div class="hero-cta">
+        <div class="price-line">
+          <span class="from">R$ 67</span>
+          <span class="to">R$ 47</span>
+          <span class="off">economize R$ 20</span>
+        </div>
+        <a class="btn" href="https://pay.hotmart.com/R108928123M?checkoutMode=10">
+          Quero o Kit Concurseiro
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <div class="btn-note">
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Acesso imediato por e-mail</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Pix, cartão ou boleto</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Garantia de 7 dias</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="sheet">
+        <div class="sheet-bar">
+          <span class="dot" style="background:#fb7185"></span>
+          <span class="dot" style="background:#fbbf24"></span>
+          <span class="dot" style="background:#2dd4bf"></span>
+          <span class="title">Planilha de Estudos</span>
+          <span class="tag">8 abas</span>
+        </div>
+        <div class="sheet-tabs">
+          <span>Comece aqui</span>
+          <span class="on">Pesos e Prioridades</span>
+          <span>Cronograma</span>
+          <span>Ciclo de Estudos</span>
+          <span>Controle</span>
+          <span>Quadro de Erros</span>
+          <span>Revisão</span>
+          <span>Simulados</span>
+        </div>
+        <div class="sheet-body">
+          <p class="cap">Exemplo · onde focar primeiro</p>
+          <div class="prio">
+            <div><div class="name">Matérias específicas</div><div class="meta">Peso 3 · domínio baixo</div></div>
+            <span class="pill alta">Prioridade alta</span>
+            <div class="bar"><i style="width:92%"></i></div>
+          </div>
+          <div class="prio">
+            <div><div class="name">Português</div><div class="meta">Peso 1 · domínio médio</div></div>
+            <span class="pill media">Prioridade média</span>
+            <div class="bar purple"><i style="width:54%"></i></div>
+          </div>
+          <div class="prio" style="margin-bottom:0">
+            <div><div class="name">Matéria já dominada</div><div class="meta">Peso 1 · domínio alto</div></div>
+            <span class="pill baixa">Manter com revisão</span>
+            <div class="bar"><i style="width:24%"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="guide-card">
+        <div class="k">Guia de Método</div>
+        <div class="t">Kit<br>Concurseiro</div>
+        <div class="d">Pareto 80/20, ciclo de estudos, revisão espaçada e questões em massa.</div>
+        <span class="pages">PDF · 16 páginas</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- trust -->
+<div class="trust">
+  <div class="wrap trust-grid">
+    <div class="trust-item">
+      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+      <div><b>Guia em PDF</b><span>16 páginas de método, direto ao ponto</span></div>
+    </div>
+    <div class="trust-item">
+      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span>
+      <div><b>Planilha editável</b><span>8 abas prontas para preencher</span></div>
+    </div>
+    <div class="trust-item">
+      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>
+      <div><b>Acesso imediato</b><span>Enviado por e-mail após a confirmação</span></div>
+    </div>
+    <div class="trust-item">
+      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4"/></svg></span>
+      <div><b>Garantia de 7 dias</b><span>Não serviu para você? Reembolso pela Hotmart</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DOR / INTERESSE ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">O problema</span>
+      <h2>Você estuda. Mas sente que não sai do lugar?</h2>
+      <p>Se alguma destas situações parece familiar, o problema provavelmente não é falta de esforço — é falta de sistema.</p>
+    </div>
+    <div class="pain-grid">
+      <article class="pain-card reveal">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+        <h3>Horas de estudo, pouco rendimento</h3>
+        <p>Você senta, estuda por horas e, no fim do dia, não sabe dizer o que realmente avançou. Sem controle do que foi feito, o esforço não vira progresso visível.</p>
+      </article>
+      <article class="pain-card reveal">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
+        <h3>Tudo parece importante</h3>
+        <p>O edital é enorme e você não sabe por onde começar nem o que priorizar. Acaba gastando o mesmo tempo numa matéria de peso 1 e numa de peso 3.</p>
+      </article>
+      <article class="pain-card reveal">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+        <h3>Estudou, mas esqueceu</h3>
+        <p>Sem revisão no tempo certo, o conteúdo some em poucas semanas. Na hora da prova, você reconhece o assunto — mas não lembra a resposta.</p>
+      </article>
+    </div>
+    <p class="pain-foot reveal">Aprovação não vem de estudar <em>mais</em> no escuro. Vem de estudar <span class="hl">o que mais pesa</span>, revisar antes de esquecer e treinar com questões até o erro virar acerto.</p>
+  </div>
+</section>
+
+<!-- ============ O QUE RECEBE / DESEJO ============ -->
+<section class="receive" id="conteudo">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">O que você recebe</span>
+      <h2>Um kit completo: <span class="hl">método</span> + <span class="hl-purple">ferramenta</span></h2>
+      <p>Planilha sozinha não ensina. Por isso o kit junta o guia que explica o método com a planilha que organiza a execução, dia após dia.</p>
+    </div>
+
+    <div class="receive-grid">
+      <article class="product-card reveal">
+        <span class="kind">Parte 1 · PDF de 16 páginas</span>
+        <h3>Guia de Método</h3>
+        <p>A parte escrita do kit: como estudar com estratégia, do edital à véspera da prova.</p>
+        <ul class="check-list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Leitura de edital</b> e pesos das matérias: o que vale mais para o seu cargo</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Lei 80/20 de Pareto</b> aplicada ao concurso: focar nos assuntos que mais trazem resultado</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Ciclo de estudos</b> organizado, sem depender de horário fixo perfeito</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Resumo que funciona</b> e <b>revisão espaçada</b> para não esquecer o que estudou</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Questões em massa</b> e <b>quadro de erros</b>: transformar cada erro em aprendizado</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Técnicas de estudo</b>: Feynman, Pomodoro, flashcards e mnemônicos</span></li>
+        </ul>
+        <p class="foot">Leia uma vez, aplique por meses. O guia mostra o caminho; a planilha mantém você nele.</p>
+      </article>
+
+      <article class="product-card teal reveal">
+        <span class="kind">Parte 2 · Planilha editável</span>
+        <h3>Planilha de Estudos</h3>
+        <p>8 abas prontas para você preencher com o seu edital, suas matérias e a sua rotina.</p>
+        <ul class="check-list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Pesos e Prioridades</b> que calcula onde focar pelo peso e pelo seu domínio</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Cronograma e Ciclo de Estudos</b> para saber exatamente o que estudar hoje</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Controle de Estudos</b> para enxergar o que já foi feito e o que falta</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Quadro de Erros</b> para registrar o que errou — e não errar de novo</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Revisão</b> programada e <b>Simulados</b> acompanhados ao longo do tempo</span></li>
+        </ul>
+        <p class="foot">Você não monta nada do zero: abre, preenche com os dados do seu concurso e começa.</p>
+      </article>
+    </div>
+
+    <!-- tabs explorer -->
+    <div class="tabs-explorer reveal">
+      <h3>Conheça as 8 abas da planilha</h3>
+      <p>Toque em cada aba para ver o que ela faz na sua rotina de estudos.</p>
+      <div class="tab-btns" role="tablist" aria-label="Abas da planilha">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="0">Comece aqui</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="1">Pesos e Prioridades</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="2">Cronograma</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="3">Ciclo de Estudos</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="4">Controle de Estudos</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="5">Quadro de Erros</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="6">Revisão</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="7">Simulados</button>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="tabPanel" aria-live="polite">
+        <div class="num" id="tabNum">Aba 1 de 8</div>
+        <h4 id="tabTitle">Comece aqui</h4>
+        <p id="tabText">O ponto de partida: orientações para configurar a planilha com o seu concurso e dar os primeiros passos sem se perder.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 PILARES ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">O método</span>
+      <h2>Os 3 pilares da preparação</h2>
+      <p>Quem passa não estuda de qualquer jeito: resume, revisa e resolve questões em massa. O kit organiza os três num ciclo só.</p>
+    </div>
+    <div class="pillars">
+      <article class="pillar reveal">
+        <div class="n">1</div>
+        <h3>Resumo que funciona</h3>
+        <p>Aprenda a resumir com as suas palavras — não a copiar o material. Um bom resumo vira sua fonte rápida de revisão e mostra, na hora, o que você ainda não entendeu.</p>
+        <p class="where"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Ensinado no Guia de Método</p>
+      </article>
+      <article class="pillar reveal">
+        <div class="n">2</div>
+        <h3>Revisões no tempo certo</h3>
+        <p>Revisão espaçada: rever o conteúdo em intervalos crescentes, antes de esquecer. É o que transforma estudo em memória de longo prazo — e a aba de Revisão controla os prazos por você.</p>
+        <p class="where"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>Controlado na aba Revisão</p>
+      </article>
+      <article class="pillar reveal">
+        <div class="n">3</div>
+        <h3>Questões em massa</h3>
+        <p>Resolver muitas questões é o treino real da prova. Cada erro vai para o Quadro de Erros, vira revisão direcionada e deixa de se repetir no dia que importa.</p>
+        <p class="where"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>Registrado no Quadro de Erros</p>
+      </article>
+    </div>
+    <p class="loop-note reveal">O ciclo se fecha assim: <b>resumo</b> fixa o conteúdo, <b>revisão</b> impede o esquecimento e <b>questões</b> mostram onde você ainda erra — para o próximo ciclo atacar exatamente ali.</p>
+  </div>
+</section>
+
+<!-- ============ PARA QUEM ============ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Transparência</span>
+      <h2>Para quem é — e para quem não é</h2>
+      <p>Sem promessa milagrosa: o kit entrega método e organização. A aprovação continua dependendo do seu estudo.</p>
+    </div>
+    <div class="who-grid">
+      <article class="who-card yes reveal">
+        <h3><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>É para você se…</h3>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Está começando e não sabe como organizar os estudos</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Já estuda, mas sente que rende pouco e esquece o conteúdo</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Quer priorizar pelo peso das matérias do seu edital</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tem pouco tempo por dia e precisa usar cada hora bem</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Quer acompanhar erros, revisões e simulados num lugar só</li>
+        </ul>
+      </article>
+      <article class="who-card no reveal">
+        <h3><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Não é para você se…</h3>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Procura aprovação garantida sem estudar — isso não existe</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Quer um curso completo com aulas de todas as matérias</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Não pretende preencher a planilha nem seguir um ciclo</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Espera resultado sem resolver questões e revisar</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREÇO / AÇÃO ============ -->
+<section class="price-sec" id="preco">
+  <div class="wrap">
+    <div class="price-card reveal">
+      <div class="kit-name">Kit Concurseiro completo</div>
+      <h2>Guia de Método + Planilha de Estudos</h2>
+      <p class="desc">Tudo o que você precisa para sair do estudo no escuro e entrar num ciclo organizado de preparação.</p>
+      <div class="big-price">
+        <span class="from">R$ 67</span>
+        <span class="to"><small>R$</small> 47</span>
+      </div>
+      <p class="anchor-note">Você economiza R$ 20</p>
+      <ul class="includes">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Guia de Método em PDF</b> — 16 páginas (Pareto 80/20, ciclo, revisão espaçada, Feynman, Pomodoro, flashcards e mnemônicos)</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Planilha de Estudos editável</b> — 8 abas, da priorização aos simulados</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Acesso imediato por e-mail</b> após a confirmação do pagamento</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Garantia de 7 dias</b> pela Hotmart</span></li>
+      </ul>
+      <a class="btn" href="https://pay.hotmart.com/R108928123M?checkoutMode=10">
+        Comprar agora por R$ 47
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <div class="pay-row">
+        <span>Pix</span><span>Cartão de crédito</span><span>Boleto</span>
+      </div>
+      <p class="secure-note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Pagamento processado pela Hotmart, em ambiente seguro.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GARANTIA ============ -->
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="guarantee reveal">
+      <div class="shield" aria-hidden="true">
+        <div><div class="big">7</div><div class="small">dias de<br>garantia</div></div>
+      </div>
+      <div>
+        <h2>Você tem 7 dias para decidir sem risco</h2>
+        <p>Compre, abra o guia, explore as 8 abas da planilha e veja se o método faz sentido para a sua rotina. Se dentro de <b>7 dias</b> você concluir que não é para você, basta solicitar o <b>reembolso pela Hotmart</b> e receber seu dinheiro de volta. O risco é nosso — a decisão, sua.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Dúvidas frequentes</span>
+      <h2>Perguntas e respostas</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>O kit serve para qualquer concurso?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p class="a">Sim. O método é adaptável: você preenche a planilha com as matérias do <b>seu edital</b>. Se o seu concurso tem pesos diferentes por matéria (por exemplo, Português peso 1 e específicas peso 3), a aba de Pesos e Prioridades usa isso para calcular onde focar. Se todas as questões valem o mesmo, a prioridade passa a considerar o seu domínio de cada assunto.</p>
+      </details>
+      <details>
+        <summary>Preciso saber montar planilhas?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p class="a">Não. A planilha já vem pronta e editável, com as 8 abas estruturadas. Você só preenche com os dados do seu concurso — matérias, pesos, horários e registros de estudo. A aba “Comece aqui” orienta os primeiros passos.</p>
+      </details>
+      <details>
+        <summary>O kit garante minha aprovação?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p class="a">Não — e desconfie de quem promete isso. O kit entrega <b>método e organização</b>: priorização pelo peso do edital, ciclo de estudos, revisão espaçada, quadro de erros e controle de simulados. A aprovação depende da sua constância em aplicar esse sistema.</p>
+      </details>
+      <details>
+        <summary>Como e quando recebo o material?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p class="a">O acesso é <b>imediato por e-mail</b>, logo após a confirmação do pagamento pela Hotmart. Você recebe o Guia de Método em PDF e a Planilha de Estudos editável para começar no mesmo dia.</p>
+      </details>
+      <details>
+        <summary>Quais são as formas de pagamento?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p class="a">O pagamento é feito pela <b>Hotmart</b>, com <b>Pix, cartão de crédito ou boleto</b>, em ambiente seguro. É só clicar em qualquer botão de compra desta página.</p>
+      </details>
+      <details>
+        <summary>E se eu não gostar do kit?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p class="a">Você tem <b>7 dias de garantia</b>. Se nesse prazo o kit não fizer sentido para você, solicite o reembolso pela Hotmart e receba seu dinheiro de volta, sem burocracia.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="final">
+  <div class="wrap reveal">
+    <h2>Seu próximo ciclo de estudos pode começar <span class="hl">hoje</span>.</h2>
+    <p>Guia de Método de 16 páginas + Planilha de Estudos com 8 abas, de R$ 67 por R$ 47, com acesso imediato e 7 dias de garantia.</p>
+    <a class="btn" href="https://pay.hotmart.com/R108928123M?checkoutMode=10" style="font-size:18px;padding:19px 36px">
+      Quero o Kit Concurseiro por R$ 47
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+    <div class="btn-note">
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Pix, cartão ou boleto via Hotmart</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Acesso imediato por e-mail</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Garantia de 7 dias</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--ice)">Kit Concurseiro</strong> — Guia de Método em PDF (16 páginas) + Planilha de Estudos editável (8 abas). Pagamento e entrega processados pela Hotmart.</p>
+    <p>Este material é uma ferramenta de método e organização de estudos e não garante aprovação em concursos.</p>
+  </div>
+</footer>
+
+<!-- sticky mobile CTA -->
+<div class="sticky-cta">
+  <div class="p">
+    <span class="from">R$ 67</span>
+    <span class="to">R$ 47</span>
+  </div>
+  <a class="btn" href="https://pay.hotmart.com/R108928123M?checkoutMode=10">Comprar o Kit</a>
+</div>
+
+<script>
+(function(){
+  var tabs = [
+    {t:"Comece aqui", d:"O ponto de partida: orientações para configurar a planilha com o seu concurso e dar os primeiros passos sem se perder."},
+    {t:"Pesos e Prioridades", d:"Você informa o peso de cada matéria no edital e o seu nível de domínio, e a aba calcula onde focar primeiro. É a lei 80/20 de Pareto virando número: mais tempo no que mais pesa e você menos domina."},
+    {t:"Cronograma", d:"Sua semana organizada: quais matérias entram em cada dia, de acordo com o tempo que você realmente tem para estudar."},
+    {t:"Ciclo de Estudos", d:"A sequência de matérias em rotação contínua. Perdeu um dia? O ciclo continua de onde parou, sem bagunçar a semana inteira."},
+    {t:"Controle de Estudos", d:"O registro do que você estudou: matéria, assunto e tempo. É aqui que o esforço vira progresso visível — e você enxerga o que falta."},
+    {t:"Quadro de Erros", d:"Cada questão errada registrada com o motivo do erro. Revisar o quadro é atacar exatamente os pontos que tiram sua nota na prova."},
+    {t:"Revisão", d:"As datas das revisões espaçadas de cada assunto, para você rever antes de esquecer e fixar o conteúdo na memória de longo prazo."},
+    {t:"Simulados", d:"O acompanhamento dos seus simulados ao longo do tempo: desempenho por prova para medir a evolução e ajustar o foco do ciclo."}
+  ];
+  var btns = document.querySelectorAll(".tab-btn");
+  var num = document.getElementById("tabNum");
+  var title = document.getElementById("tabTitle");
+  var text = document.getElementById("tabText");
+  btns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var i = parseInt(btn.getAttribute("data-tab"), 10);
+      btns.forEach(function(b){ b.setAttribute("aria-selected","false"); });
+      btn.setAttribute("aria-selected","true");
+      num.textContent = "Aba " + (i+1) + " de 8";
+      title.textContent = tabs[i].t;
+      text.textContent = tabs[i].d;
+    });
+  });
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>

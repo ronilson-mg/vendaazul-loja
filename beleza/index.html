@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#070B10" />
+<meta name="description" content="Kit Beleza e Estética: 8 planilhas prontas e editáveis para organizar agenda, preços, clientes, caixa, estoque e comissões do seu salão. Só R$ 47 no lançamento." />
+<link rel="icon" href="data:," />
+<title>Kit Beleza e Estética — Gestão completa para salão, estética e barbearia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme:dark;
+    /* Ecossistema Azul — Premium Dark Mode */
+    --bg:#070B10;
+    --bg-alt:#0A1017;
+    --bg-deep:#04070B;
+    --surface:#101922;
+    --surface-soft:#16222E;
+    --ink:#F4F8FA;
+    --ink-soft:#A9BCC7;
+    --line:#223140;
+    --accent:#14B8A6;
+    --accent-bright:#2DD4BF;
+    --accent-tint:rgba(20,184,166,.13);
+    --purple:#8B5CF6;
+    --purple-deep:#7C3AED;
+    --purple-bright:#A78BFA;
+    --purple-tint:rgba(139,92,246,.14);
+    --red:#FF8A7A;
+    --red-tint:rgba(255,138,122,.12);
+    --shadow:0 18px 44px rgba(0,0,0,.5);
+    --shadow-sm:0 6px 20px rgba(0,0,0,.4);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  ::selection{background:var(--accent);color:#03211C}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"DM Sans",system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    font-size:17px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:84px;
+  }
+  @media(min-width:860px){ body{padding-bottom:0} }
+  h1,h2,h3,.display{font-family:"Archivo",sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0}
+  p{margin:0}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  button,[role="button"],summary,input,select{min-height:44px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .narrow{max-width:760px;margin:0 auto}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    background:var(--bg-deep);color:var(--ink-soft);text-align:center;border-bottom:1px solid var(--line);
+    font-size:.86rem;font-weight:700;letter-spacing:.02em;
+    padding:10px 16px;position:relative;z-index:30;
+  }
+  .topbar strong{color:var(--accent-bright)}
+  .topbar .sep{opacity:.5;margin:0 8px}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-family:"Archivo",sans-serif;font-weight:800;font-size:1.02rem;
+    text-decoration:none;border:none;cursor:pointer;border-radius:14px;
+    padding:16px 26px;min-height:56px;transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    text-align:center;
+  }
+  .btn-cta{background:var(--accent);color:#03211C;box-shadow:0 10px 26px rgba(20,184,166,.32)}
+  .btn-cta:hover{background:var(--accent-bright)}
+  .btn-cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,184,166,.45)}
+  .btn-block{width:100%}
+  .btn .arr{font-weight:900}
+
+  /* ---------- hero ---------- */
+  .hero{padding:34px 0 54px;overflow:hidden;background:radial-gradient(720px 420px at 88% -10%, rgba(20,184,166,.14), transparent 62%),radial-gradient(640px 420px at -12% 8%, rgba(139,92,246,.12), transparent 62%)}
+  .hero-grid{display:grid;gap:34px}
+  @media(min-width:920px){ .hero-grid{grid-template-columns:1.02fr .98fr;align-items:center;gap:44px} }
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;background:var(--accent-tint);color:var(--accent-bright);border:1px solid rgba(20,184,166,.35);
+    font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:999px;margin-bottom:18px;
+  } }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-bright);flex:none}
+  .hero h1{font-size:clamp(2.15rem,6.2vw,3.55rem);font-weight:900}
+  .hero h1 .hl{color:var(--accent-bright)}
+  .hero .sub{margin-top:18px;font-size:1.13rem;color:var(--ink-soft);max-width:34rem}
+  .hero .sub strong{color:var(--ink)}
+  .hero-cta{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+  @media(min-width:560px){ .hero-cta{flex-direction:row;align-items:center} }
+  .price-hint{font-size:.92rem;color:var(--ink-soft)}
+  .price-hint s{opacity:.7}
+  .price-hint strong{color:var(--accent-bright);font-size:1.05rem} }
+  .trust-row{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:.88rem;color:var(--ink-soft);font-weight:500}
+  .trust-row span{display:inline-flex;align-items:center;gap:7px}
+  .trust-row svg{flex:none}
+
+  .hero-media{position:relative}
+  .hero-media .photo{
+    border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);
+  }
+  .hero-media .photo img{width:100%;height:auto}
+  .dash-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:16px 18px;margin-top:-38px;margin-left:14px;margin-right:14px;position:relative;z-index:2;
+  }
+  @media(min-width:920px){ .dash-card{margin-left:-24px;margin-right:36px} }
+  .dash-card .dc-head{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);gap:10px;flex-wrap:wrap}
+  .dash-card .dc-head .live{color:var(--accent-bright);display:inline-flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:.8rem}
+  .dash-nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
+  .dash-nums .n b{font-family:"Archivo",sans-serif;font-size:clamp(.98rem,2.6vw,1.25rem);display:block}
+  .dash-nums .n span{font-size:.74rem;color:var(--ink-soft);display:block;line-height:1.3}
+  .dash-nums .pos b{color:var(--accent-bright)}
+  .dash-card .dc-foot{font-size:.8rem;color:var(--ink-soft);margin-top:13px;padding-top:11px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .dash-card .dc-foot strong{color:var(--ink)}
+  .dash-card .dc-foot .alert{color:var(--purple-bright);font-weight:700} }
+
+  /* ---------- strip ---------- */
+  .strip{background:var(--surface);color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .strip .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+  @media(min-width:860px){ .strip .wrap{grid-template-columns:repeat(4,1fr)} }
+  .strip .cell{padding:20px 14px;text-align:center;border-top:1px solid var(--line)}
+  .strip .cell b{font-family:"Archivo",sans-serif;font-size:1.45rem;display:block;color:var(--accent-bright)}
+  .strip .cell span{font-size:.84rem;color:var(--ink-soft)}
+  @media(min-width:860px){ .strip .cell{border-top:none;border-left:1px solid var(--line)} .strip .cell:first-child{border-left:none} }
+
+  /* ---------- sections ---------- */
+  section{padding:58px 0}
+  .alt{background:var(--bg-alt)}
+  .kicker{
+    font-family:"Archivo",sans-serif;font-weight:800;font-size:.78rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent-bright);margin-bottom:12px;display:block;
+  }
+  .sec-title{font-size:clamp(1.65rem,4.4vw,2.4rem);font-weight:900;max-width:22em}
+  .sec-sub{margin-top:12px;color:var(--ink-soft);font-size:1.05rem;max-width:38rem}
+
+  /* video */
+  .video-shell{
+    margin:30px auto 0;border-radius:22px;overflow:hidden;position:relative;background:var(--bg-deep);
+    box-shadow:var(--shadow);aspect-ratio:9/16;width:100%;max-width:400px;
+  }
+  .video-shell video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;background:#000}
+  .video-dur{
+    position:absolute;top:14px;right:14px;background:rgba(0,0,0,.55);color:#fff;font-size:.8rem;font-weight:700;
+    padding:6px 11px;border-radius:8px;z-index:3;pointer-events:none;
+  }
+  .chapters{display:grid;gap:10px;margin-top:18px}
+  @media(min-width:760px){ .chapters{grid-template-columns:repeat(3,1fr)} }
+  .chapter{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+  .chapter .t{font-family:"Archivo",sans-serif;font-weight:800;font-size:.82rem;color:var(--accent-bright);background:var(--accent-tint);border-radius:8px;padding:5px 8px;flex:none} }
+  .chapter p{font-size:.92rem}
+  .chapter p b{display:block;font-size:.95rem}
+
+  /* pains */
+  .pain-grid{display:grid;gap:14px;margin-top:30px}
+  @media(min-width:760px){ .pain-grid{grid-template-columns:1fr 1fr} }
+  .pain{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+    display:flex;gap:16px;align-items:flex-start;
+  }
+  .pain .ic{width:46px;height:46px;flex:none;border-radius:12px;background:var(--red-tint);color:var(--red);display:flex;align-items:center;justify-content:center}
+  .pain h3{font-size:1.06rem;font-weight:800;margin-bottom:5px}
+  .pain p{color:var(--ink-soft);font-size:.96rem}
+
+  /* before/after */
+  .ba-grid{display:grid;gap:16px;margin-top:30px}
+  @media(min-width:820px){ .ba-grid{grid-template-columns:1fr auto 1fr;align-items:stretch} }
+  .ba{border-radius:var(--radius);padding:26px;border:1px solid var(--line)}
+  .ba.before{background:var(--surface)}
+  .ba.after{background:var(--surface-soft);color:var(--ink);border-color:rgba(20,184,166,.5)}
+  .ba h3{font-size:1.15rem;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .ba ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .ba li{display:flex;gap:11px;align-items:flex-start;font-size:.98rem}
+  .ba li svg{flex:none;margin-top:3px}
+  .ba.before li{color:var(--ink-soft)}
+  .ba-arrow{display:flex;align-items:center;justify-content:center}
+  .ba-arrow .circ{width:52px;height:52px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm)}
+  .ba-arrow svg{transform:rotate(90deg)}
+  @media(min-width:820px){ .ba-arrow svg{transform:none} }
+
+  /* kit contents */
+  .tabs-grid{display:grid;gap:14px;margin-top:30px}
+  @media(min-width:640px){ .tabs-grid{grid-template-columns:1fr 1fr} }
+  @media(min-width:1020px){ .tabs-grid{grid-template-columns:repeat(4,1fr)} }
+  .tab-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .tab-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm);border-color:rgba(20,184,166,.45)}
+  .tab-card .num{font-family:"Archivo",sans-serif;font-weight:900;font-size:.85rem;color:var(--purple-bright);letter-spacing:.08em}
+  .tab-card .ic{width:44px;height:44px;border-radius:11px;background:var(--accent-tint);color:var(--accent-bright);display:flex;align-items:center;justify-content:center;margin:12px 0 12px} .tab-card .num{color:var(--accent)} }
+  .tab-card h3{font-size:1.02rem;font-weight:800;margin-bottom:6px}
+  .tab-card p{font-size:.9rem;color:var(--ink-soft)}
+  .compat{
+    margin-top:22px;background:var(--purple-tint);border:1px solid rgba(139,92,246,.4);border-radius:var(--radius);
+    padding:18px 22px;display:flex;gap:14px;align-items:flex-start;font-size:.97rem;
+  }
+  .compat svg{flex:none;margin-top:2px}
+</style>
+</head>
+<body>
+
+<div class="topbar">OFERTA DE LANÇAMENTO <span class="sep">•</span> de <s>R$ 67</s> por <strong>R$ 47</strong> <span class="sep">•</span> pagamento único</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span> Kit de planilhas para salão, estética e barbearia</span>
+      <h1>Agenda cheia… mas você sabe quanto <span class="hl">sobrou no fim do mês?</span></h1>
+      <p class="sub">Se o controle do seu salão ainda é o caderno, a cabeça e a conversa do WhatsApp, o dinheiro está escapando sem você ver. O <strong>Kit Beleza e Estética</strong> reúne <strong>8 planilhas prontas, com fórmulas automáticas</strong>: agenda, preços, clientes, caixa, estoque e comissões — tudo em um arquivo só.</p>
+      <div class="hero-cta">
+        <a class="btn btn-cta" href="https://pay.hotmart.com/I108803886G?checkoutMode=10" target="_blank" rel="noopener">Quero organizar meu salão <span class="arr">→</span></a>
+        <p class="price-hint">De <s>R$ 67</s> por <strong>R$ 47</strong> · pagamento único</p>
+      </div>
+      <div class="trust-row">
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Acesso imediato</span>
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Excel e Google Planilhas</span>
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 7 dias de garantia</span>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="photo">
+        <img src="assets/hero.webp" alt="Ilustração de uma dona de salão de beleza organizada, sorrindo na recepção do salão enquanto confere gráficos e a agenda no notebook" width="1920" height="1280" />
+      </div>
+      <div class="dash-card" aria-label="Exemplo do painel do kit">
+        <div class="dc-head"><span>Painel do Kit Beleza</span><span class="live">● atualizado automaticamente</span></div>
+        <div class="dash-nums">
+          <div class="n"><b>R$ 11.220</b><span>faturamento do mês</span></div>
+          <div class="n"><b>R$ 7.940</b><span>despesas do mês</span></div>
+          <div class="n pos"><b>+ R$ 3.280</b><span>lucro do mês</span></div>
+        </div>
+        <div class="dc-foot"><span><strong>132</strong> atendimentos · ticket médio <strong>R$ 85</strong></span><span class="alert">Estoque: 3 produtos pedindo reposição</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= STRIP ================= -->
+<div class="strip" aria-label="Resumo do kit">
+  <div class="wrap">
+    <div class="cell"><b>8</b><span>planilhas completas</span></div>
+    <div class="cell"><b>100%</b><span>editáveis, sem mensalidade</span></div>
+    <div class="cell"><b>Agenda + estoque</b><span>com alertas automáticos</span></div>
+    <div class="cell"><b>7 dias</b><span>de garantia incondicional</span></div>
+  </div>
+</div>
+
+<!-- ================= VIDEO ================= -->
+<section id="video">
+  <div class="wrap">
+    <div class="narrow" style="text-align:left">
+      <span class="kicker">Veja por dentro</span>
+      <h2 class="sec-title">Assista: agenda cheia, lucro à mostra</h2>
+      <p class="sec-sub">Em 50 segundos, com narração em português, você vê como sair do caderno e do achismo para ter sua rotina organizada, seus valores calculados do jeito certo e seus produtos sempre à mão quando a cliente chegar. Aperte o play e ligue o som.</p>
+    </div>
+    <div class="video-shell">
+      <span class="video-dur">0:50</span>
+      <video controls playsinline preload="metadata" poster="assets/video-poster.jpg" aria-label="Vídeo de apresentação do Kit Beleza e Estética, com narração em português">
+        <source src="assets/video-kit-beleza.mp4" type="video/mp4" />
+        Seu navegador não conseguiu carregar o vídeo. <a href="assets/video-kit-beleza.mp4">Toque aqui para assistir ao vídeo de apresentação do Kit Beleza</a>.
+      </video>
+    </div>
+    <div class="chapters">
+      <div class="chapter"><p><b>Agenda cheia… mas quanto sobrou no fim do mês?</b> Se você atende o dia todo e no fim não sabe quanto lucrou de verdade, esse vídeo foi feito para você.</p></div>
+      <div class="chapter"><p><b>Atenda sem rasura e cobre o valor justo pelo seu trabalho</b> Cada horário organizado e cada serviço com custo, tempo e margem calculados — sem achismo e sem prejuízo escondido.</p></div>
+      <div class="chapter"><p><b>Nunca fique sem produto na hora de atender</b> Você recebe o aviso de reposição antes de acabar, para não perder cliente nem correr atrás de emergência.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAINS ================= -->
+<section class="alt" id="dores">
+  <div class="wrap">
+    <span class="kicker">Reconhece isso?</span>
+    <h2 class="sec-title">Atender bem você já sabe. O que falta é enxergar os números</h2>
+    <p class="sec-sub">Salão cheio não é sinônimo de salão lucrativo. Quem controla tudo no caderno trabalha o mês inteiro sem saber se lucrou — ou quanto perdeu.</p>
+    <div class="pain-grid">
+      <article class="pain">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M8 6h8M8 10h5"/></svg></div>
+        <div><h3>Agenda no caderno</h3><p>Rasura, letra que ninguém entende, dois horários marcados na mesma cadeira — e a cliente que faltou sem ninguém perceber o prejuízo.</p></div>
+      </article>
+      <article class="pain">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
+        <div><h3>Preço copiado da concorrente</h3><p>Cobrar “o que o salão da esquina cobra” sem contar produto, tempo e comissão é trabalhar muito para lucrar pouco — ou nada.</p></div>
+      </article>
+      <article class="pain">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
+        <div><h3>Produto acaba no meio do atendimento</h3><p>Sem controle de estoque mínimo, a falta de um produto vira correria, gasto emergencial mais caro e cliente esperando.</p></div>
+      </article>
+      <article class="pain">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div><h3>Comissão calculada na cabeça</h3><p>No fim do mês, quanto cada profissional ganhou vira discussão — porque ninguém anotou atendimento por atendimento. E a cliente fiel? Some, e ninguém chama de volta.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BEFORE / AFTER ================= -->
+<section id="transformacao">
+  <div class="wrap">
+    <span class="kicker">A virada</span>
+    <h2 class="sec-title">Do caderno ao controle — sem virar administradora</h2>
+    <div class="ba-grid">
+      <div class="ba before">
+        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF8A7A" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg> Como está hoje</h3>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF8A7A" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg> Agenda de papel, com rasuras e horários confusos</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF8A7A" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg> Preço definido olhando o salão vizinho</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF8A7A" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg> Estoque controlado “de olho”, até faltar</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF8A7A" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg> Fim do mês: lucro ninguém sabe, comissão vira debate</li>
+        </ul>
+      </div>
+      <div class="ba-arrow" aria-hidden="true"><div class="circ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03211C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+      <div class="ba after">
+        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Com o Kit Beleza</h3>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Agenda com profissional, serviço, valor e status</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Preço calculado com custo, tempo e margem</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Alerta de reposição antes do produto acabar</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Painel com lucro e comissões fechados, sem discussão</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* calculator */
+  .calc{
+    margin-top:30px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:28px;
+    display:grid;gap:26px;box-shadow:var(--shadow);
+  }
+  @media(min-width:860px){ .calc{grid-template-columns:1fr 1fr;padding:36px;gap:40px} }
+  .calc h3{font-size:1.35rem;font-weight:800;color:#fff}
+  .calc p.lead{color:var(--ink-soft);margin-top:8px;font-size:.97rem}
+  .calc label{font-size:.86rem;font-weight:700;letter-spacing:.03em;display:block;margin-top:18px;color:var(--ink-soft)}
+  .calc label:first-of-type{margin-top:22px}
+  .calc input[type="range"]{width:100%;accent-color:var(--accent);min-height:36px;cursor:pointer}
+  .calc .val{
+    font-family:"Archivo",sans-serif;font-weight:900;font-size:1.45rem;color:#fff;line-height:1.1;margin-top:4px;
+  }
+  .calc .val small{font-size:.9rem;font-weight:700;color:var(--accent-bright)}
+  .calc-out{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:22px;align-self:start}
+  .calc-out .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.97rem;color:var(--ink-soft)}
+  .calc-out .row b{font-family:"Archivo",sans-serif;white-space:nowrap;color:var(--ink)}
+  .calc-price{margin-top:16px;text-align:left}
+  .calc-price span{font-size:.85rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--purple-bright);display:block}
+  .calc-price b{font-family:"Archivo",sans-serif;font-weight:900;font-size:2.9rem;color:var(--accent-bright);line-height:1.05;display:block}
+  .calc-note{font-size:.82rem;color:var(--ink-soft);margin-top:14px}
+
+  /* for who */
+  .who-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .who-chips span{
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:11px 18px;
+    font-weight:600;font-size:.95rem;display:inline-flex;align-items:center;min-height:44px;
+  }
+  .steps{display:grid;gap:14px;margin-top:30px}
+  @media(min-width:820px){ .steps{grid-template-columns:repeat(3,1fr)} }
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .step .n{
+    font-family:"Archivo",sans-serif;font-weight:900;font-size:1rem;width:42px;height:42px;border-radius:50%;
+    background:var(--accent);color:#03211C;display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+  }
+  .step h3{font-size:1.05rem;font-weight:800;margin-bottom:6px}
+  .step p{color:var(--ink-soft);font-size:.95rem}
+
+  /* offer */
+  .offer-grid{display:grid;gap:22px;margin-top:30px;align-items:start}
+  @media(min-width:900px){ .offer-grid{grid-template-columns:1.05fr .95fr} }
+  .includes{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .includes h3{font-size:1.12rem;font-weight:800;margin-bottom:16px}
+  .includes ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+  .includes li{display:flex;gap:11px;align-items:flex-start;font-size:.98rem}
+  .includes li svg{flex:none;margin-top:3px}
+  .includes li span{color:var(--ink-soft)}
+  .price-card{
+    background:var(--surface);color:var(--ink);border:1px solid rgba(139,92,246,.5);border-radius:22px;padding:28px;box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
+  }
+  .price-card .launch{
+    position:absolute;top:0;right:0;background:var(--purple-deep);color:#fff;font-family:"Archivo",sans-serif;
+    font-weight:800;font-size:.78rem;letter-spacing:.06em;padding:9px 16px;border-bottom-left-radius:14px;
+  }
+  .price-card h3{color:#fff;font-size:1.25rem;font-weight:800}
+  .price-card .anchor{margin-top:16px;font-size:.95rem;color:var(--ink-soft)}
+  .price-card .anchor s{opacity:.8}
+  .price-big{font-family:"Archivo",sans-serif;font-weight:900;font-size:3.4rem;color:#fff;line-height:1;margin:4px 0 2px}
+  .price-big sup{font-size:1.3rem;vertical-align:super;color:var(--accent-bright)}
+  .price-card .once{font-size:.9rem;color:var(--ink-soft)}
+  .bump{
+    margin-top:20px;background:var(--purple-tint);border:1.5px dashed rgba(167,139,250,.55);border-radius:14px;padding:16px;
+  }
+  .bump label{display:flex;gap:13px;align-items:flex-start;cursor:pointer;min-height:44px}
+  .bump input{width:24px;height:24px;accent-color:var(--purple);flex:none;margin-top:2px;cursor:pointer}
+  .bump b{color:#fff;display:block;font-size:.99rem}
+  .bump span{font-size:.87rem;color:var(--ink-soft);display:block;margin-top:2px}
+  .bump .bump-price{color:var(--purple-bright);font-weight:800}
+  .total-row{
+    display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;padding-top:16px;
+    border-top:1px solid var(--line);font-size:.98rem;color:var(--ink-soft);
+  }
+  .total-row b{font-family:"Archivo",sans-serif;font-size:1.5rem;color:#fff}
+  .price-card .btn{margin-top:16px}
+  .pay-row{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:14px;font-size:.83rem;color:var(--ink-soft)}
+  .secure-note{text-align:center;font-size:.83rem;color:var(--ink-soft);margin-top:9px}
+
+  /* guarantee */
+  .guarantee{
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px;
+    display:grid;gap:22px;align-items:center;box-shadow:var(--shadow-sm);
+  }
+  @media(min-width:760px){ .guarantee{grid-template-columns:auto 1fr} }
+  .seal{
+    width:128px;height:128px;border-radius:50%;background:var(--accent);color:#03211C;margin:0 auto;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    font-family:"Archivo",sans-serif;box-shadow:0 10px 26px rgba(20,184,166,.32);transform:rotate(-6deg);
+  }
+  .seal b{font-size:1.9rem;font-weight:900;line-height:1}
+  .seal span{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;padding:0 14px}
+  .guarantee h3{font-size:1.35rem;font-weight:800;margin-bottom:8px}
+  .guarantee p{color:var(--ink-soft)}
+
+  /* faq */
+  .faq{margin-top:28px;display:grid;gap:10px}
+  .faq details{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  }
+  .faq summary{
+    cursor:pointer;list-style:none;padding:18px 20px;font-family:"Archivo",sans-serif;font-weight:700;font-size:1rem;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .plus{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent-tint);color:var(--accent-bright);display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:800;transition:transform .2s ease} }
+  .faq details[open ] summary .plus{transform:rotate(45deg)}
+  .faq .a{padding:0 20px 20px;color:var(--ink-soft);font-size:.97rem}
+
+  /* final cta */
+  .final{background:radial-gradient(760px 420px at 50% -20%, rgba(20,184,166,.16), transparent 65%),radial-gradient(560px 360px at 88% 110%, rgba(139,92,246,.14), transparent 65%),var(--bg-deep);color:var(--ink);text-align:center;border-top:1px solid var(--line)}
+  .final h2{color:#fff;font-size:clamp(1.8rem,5vw,2.7rem);font-weight:900;max-width:20em;margin:0 auto}
+  .final p{color:var(--ink-soft);margin:16px auto 28px;max-width:34rem}
+  .final .price-hint{color:var(--ink-soft)}
+  .final .price-hint strong{color:var(--accent-bright)}
+
+  footer{padding:34px 0 20px;font-size:.85rem;color:var(--ink-soft)}
+  footer .wrap{display:grid;gap:10px;text-align:center}
+  footer b{color:var(--ink)}
+
+  /* sticky mobile bar */
+  .sticky-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;background:#0C141D;
+    border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(0,0,0,.5);
+    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    display:flex;align-items:center;gap:14px;
+  }
+  @media(min-width:860px){ .sticky-bar{display:none} }
+  .sticky-bar .sp b{font-family:"Archivo",sans-serif;font-size:1.25rem;display:block;line-height:1.05}
+  .sticky-bar .sp span{font-size:.76rem;color:var(--ink-soft)}
+  .sticky-bar .sp s{opacity:.65}
+  .sticky-bar .btn{flex:1;padding:14px 10px;min-height:52px;font-size:.98rem}
+
+  /* modal */
+  .modal-back{
+    position:fixed;inset:0;background:rgba(2,6,10,.72);z-index:80;display:none;
+    align-items:flex-end;justify-content:center;padding:0;
+  }
+  .modal-back.open{display:flex}
+  @media(min-width:640px){ .modal-back{align-items:center;padding:20px} }
+  .modal{
+    background:var(--surface);color:var(--ink);width:100%;max-width:520px;max-height:88vh;overflow:auto;
+    border-radius:22px 22px 0 0;padding:28px 24px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  @media(min-width:640px){ .modal{border-radius:22px;padding:32px} }
+  .modal h3{font-size:1.3rem;font-weight:800;margin-bottom:10px;padding-right:36px}
+  .modal p{color:var(--ink-soft);font-size:.97rem}
+  .modal .close{
+    position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface);cursor:pointer;font-size:1.15rem;display:flex;align-items:center;justify-content:center;color:var(--ink);
+  }
+  .modal-wrap{position:relative;width:100%;max-width:520px}
+  .modal .btn{margin-top:22px}
+  .order-lines{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:6px 16px}
+  .order-lines .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .order-lines .row:last-child{border-bottom:none}
+  .order-lines .row.total{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.05rem}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+
+<!-- ================= CONTENTS ================= -->
+<section class="alt" id="conteudo">
+  <div class="wrap">
+    <span class="kicker">O que vem dentro</span>
+    <h2 class="sec-title">8 planilhas que se conversam — você lança, elas calculam</h2>
+    <p class="sec-sub">Nada de planilha genérica baixada da internet. Cada aba foi montada para a rotina real de salão, estética e barbearia, com fórmulas prontas e exemplos de salão já preenchidos para você aprender usando.</p>
+    <div class="tabs-grid">
+      <article class="tab-card"><span class="num">ABA 01</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></div><h3>Dashboard</h3><p>O resumo do seu negócio em uma tela: faturamento, despesas, lucro, número de atendimentos e ticket médio, tudo automático.</p></article>
+      <article class="tab-card"><span class="num">ABA 02</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Agenda</h3><p>Atendimentos com profissional, serviço, valor e status — Confirmado, Concluído ou Cancelado. Sem rasura e sem horário dobrado.</p></article>
+      <article class="tab-card"><span class="num">ABA 03</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5.5c-.7-1-2.7-1.5-5-1.5-3 0-5 1.1-5 3 0 4.5 10 2.5 10 6.5 0 1.9-2 3-5 3-2.3 0-4.3-.6-5-1.6"/></svg></div><h3>Preços e Serviços</h3><p>Sua tabela completa: custo de cada serviço, margem e o preço de venda calculado sozinho. Fim do preço no achismo.</p></article>
+      <article class="tab-card"><span class="num">ABA 04</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div><h3>Clientes</h3><p>Ficha de cada cliente com WhatsApp, aniversário, total gasto e número de visitas — para chamar de volta quem sumiu e mimar quem é fiel.</p></article>
+      <article class="tab-card"><span class="num">ABA 05</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15l-4 6h18l-4-6"/><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/></svg></div><h3>Fluxo de Caixa</h3><p>Entradas e saídas lançadas em segundos, com saldo acumulado automático. Você sabe exatamente quanto tem — todo dia.</p></article>
+      <article class="tab-card"><span class="num">ABA 06</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div><h3>Estoque</h3><p>Quantidade de cada produto, estoque mínimo e alerta automático de reposição. Nunca mais fique sem produto no meio do atendimento.</p></article>
+      <article class="tab-card"><span class="num">ABA 07</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor" stroke="none" opacity=".35"/><path d="M12 7v5l3 3"/></svg></div><h3>Comissões</h3><p>Quanto pagar a cada profissional, calculado atendimento por atendimento, com resumo por pessoa. Fim de mês sem discussão.</p></article>
+      <article class="tab-card"><span class="num">ABA 08</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M9 7l2.5 2.5L16 5"/></svg></div><h3>Capa e Instruções</h3><p>O guia em 5 passos para começar hoje: como personalizar com seus serviços, profissionais e preços, sem saber nada de Excel.</p></article>
+    </div>
+    <div class="compat">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+      <p><b>Abre onde você já trabalha:</b> arquivo em Excel (.xlsx), 100% editável, e funciona também no Google Planilhas, no computador ou no celular. Sem mensalidade, sem sistema complicado, sem instalar nada.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CALCULATOR ================= -->
+<section id="calculadora">
+  <div class="wrap">
+    <span class="kicker">Teste agora, grátis</span>
+    <h2 class="sec-title">Quanto você deveria cobrar por esse serviço?</h2>
+    <p class="sec-sub">Monte um serviço qualquer aqui embaixo — por exemplo, uma escova ou uma manicure — e veja o preço certo sair na hora. É exatamente essa conta que a aba Preços e Serviços faz por você, para todos os serviços da sua tabela.</p>
+    <div class="calc">
+      <div>
+        <h3>Calculadora de preço de serviço</h3>
+        <p class="lead">Preço certo = custo do produto + o valor do seu tempo, com a sua margem de lucro por cima.</p>
+        <label for="custoRange">Custo com produtos por atendimento</label>
+        <div class="val"><small>R$</small> <span id="custoVal">25</span></div>
+        <input type="range" id="custoRange" min="0" max="120" step="5" value="25" aria-label="Custo com produtos por atendimento em reais" />
+        <label for="tempoRange">Tempo do atendimento</label>
+        <div class="val"><span id="tempoVal">60</span> <small>min</small></div>
+        <input type="range" id="tempoRange" min="15" max="180" step="15" value="60" aria-label="Tempo do atendimento em minutos" />
+        <label for="horaRange">Quanto vale a sua hora de trabalho</label>
+        <div class="val"><small>R$</small> <span id="horaVal">50</span></div>
+        <input type="range" id="horaRange" min="20" max="150" step="5" value="50" aria-label="Valor da sua hora de trabalho em reais" />
+        <label for="margemRange">Margem de lucro que você quer ter</label>
+        <div class="val"><span id="margemVal">30</span><small>%</small></div>
+        <input type="range" id="margemRange" min="0" max="80" step="5" value="30" aria-label="Margem de lucro desejada em porcentagem" />
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <div class="row"><span>Custo com produtos</span><b id="outCusto">R$ 25,00</b></div>
+        <div class="row"><span>Valor do seu tempo</span><b id="outTempo">R$ 50,00</b></div>
+        <div class="row"><span>Custo total do serviço</span><b id="outTotal">R$ 75,00</b></div>
+        <div class="row"><span>Seu lucro por atendimento</span><b id="outLucro">R$ 32,14</b></div>
+        <div class="row"><span>Lucro em 20 atendimentos/mês</span><b id="outMes">R$ 642,86</b></div>
+        <div class="calc-price">
+          <span>Preço certo para cobrar</span>
+          <b id="outPreco">R$ 107,14</b>
+        </div>
+        <p class="calc-note">Simulação com a mesma lógica da aba Preços e Serviços do kit: custo total dividido pelo que sobra depois da margem. Dentro do kit, a conta é feita para cada serviço da sua tabela, de uma vez.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHO + STEPS ================= -->
+<section class="alt" id="para-quem">
+  <div class="wrap">
+    <span class="kicker">Para quem é</span>
+    <h2 class="sec-title">Feito para quem vive de atender — e quer lucrar de verdade</h2>
+    <div class="who-chips">
+      <span>Donas de salão</span><span>Barbearias</span><span>Cabeleireiras</span>
+      <span>Manicures e pedicures</span><span>Esteticistas</span><span>Lash designers</span>
+      <span>Designers de sobrancelha</span><span>Maquiadoras</span><span>Depiladoras</span>
+      <span>Podólogas</span><span>Quem atende em casa</span><span>Quem atende a domicílio</span>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Baixe na hora</h3><p>Pagamento confirmado, o arquivo chega no seu e-mail pela Hotmart. Sem espera, sem frete, sem instalação.</p></div>
+      <div class="step"><div class="n">2</div><h3>Abra e personalize</h3><p>As abas já vêm com exemplos de salão preenchidos. Troque pelos seus serviços, preços e profissionais em poucos minutos.</p></div>
+      <div class="step"><div class="n">3</div><h3>Atenda e acompanhe</h3><p>Lance agenda, vendas e gastos no dia a dia. O painel calcula faturamento, lucro, estoque e comissões sozinho.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OFFER ================= -->
+<section id="oferta">
+  <div class="wrap">
+    <span class="kicker">Oferta de lançamento</span>
+    <h2 class="sec-title">Tudo isso por menos que um atendimento</h2>
+    <p class="sec-sub">Pagamento único. O kit é seu para sempre: um único preço corrigido na sua tabela já pode pagar o investimento.</p>
+    <div class="offer-grid">
+      <div class="includes">
+        <h3>O que você recebe</h3>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><b>Kit Beleza e Estética completo</b> <span>— arquivo .xlsx com as 8 abas e fórmulas automáticas</span></div></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><b>Agenda, clientes e comissões</b> <span>— a rotina inteira do salão organizada em um arquivo só</span></div></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><b>Alerta de estoque</b> <span>— aviso automático de reposição antes do produto acabar</span></div></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><b>Exemplos de salão já preenchidos</b> <span>— você aprende vendo a planilha funcionando antes de lançar seus dados</span></div></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><b>100% editável</b> <span>— mude serviços, profissionais, preços e cores do seu jeito</span></div></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><b>Excel e Google Planilhas</b> <span>— no computador ou no celular, onde você preferir</span></div></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><b>Acesso imediato e vitalício</b> <span>— pagou uma vez, usa para sempre, sem mensalidade</span></div></li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <span class="launch">LANÇAMENTO</span>
+        <h3>Kit Beleza e Estética</h3>
+        <p class="anchor">Preço normal: <s>R$ 67</s></p>
+        <p class="price-big"><sup>R$</sup>47</p>
+        <p class="once">pagamento único · sem mensalidade</p>
+        <div class="bump">
+          <label for="bumpCheck">
+            <input type="checkbox" id="bumpCheck" />
+            <span style="opacity:1"><b>Adicionar o Pack de Contratos e Orçamentos <span class="bump-price">+ R$ 27</span></b><span>6 modelos editáveis prontos para preencher e enviar — incluindo contrato específico para salão e estética, orçamento, recibo e contrato de parceria com profissionais. Só aparece aqui, neste preço.</span></span>
+          </label>
+        </div>
+        <div class="total-row"><span>Total hoje</span><b id="totalVal">R$ 47</b></div>
+        <a class="btn btn-cta btn-block" href="https://pay.hotmart.com/I108803886G?checkoutMode=10" target="_blank" rel="noopener">Quero meu kit agora <span class="arr">→</span></a>
+        <div class="pay-row"><span>Pix</span><span>Cartão de crédito</span><span>Boleto</span></div>
+        <p class="secure-note">Compra protegida e entrega automática pela Hotmart</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GUARANTEE ================= -->
+<section class="alt" id="garantia" style="padding-top:0">
+  <div class="wrap">
+    <div class="guarantee">
+      <div class="seal"><b>7</b><span>dias de garantia</span></div>
+      <div>
+        <h3>Risco zero: 7 dias para testar</h3>
+        <p>Baixe o kit, abra as planilhas e use na rotina do seu salão. Se dentro de 7 dias você sentir que não é para você, basta pedir o reembolso pela Hotmart e devolvemos 100% do valor — sem formulário, sem perguntas, sem letra miúda. O risco é todo nosso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap narrow">
+    <span class="kicker">Perguntas frequentes</span>
+    <h2 class="sec-title">Antes de você perguntar</h2>
+    <div class="faq">
+      <details>
+        <summary>Preciso saber mexer em Excel? <span class="plus">+</span></summary>
+        <div class="a"><p>Não. As fórmulas já estão prontas: você só digita os lançamentos nas células indicadas. A aba Capa e Instruções traz um guia em 5 passos, e cada aba vem com exemplos de salão preenchidos para você ver como funciona antes de usar seus dados.</p></div>
+      </details>
+      <details>
+        <summary>Funciona no celular? <span class="plus">+</span></summary>
+        <div class="a"><p>Sim. O arquivo abre no Excel e no Google Planilhas, no computador, tablet ou celular. Dá para lançar o atendimento no celular, entre uma cliente e outra, e conferir o painel com calma quando quiser.</p></div>
+      </details>
+      <details>
+        <summary>Serve para quem trabalha sozinha ou atende em casa? <span class="plus">+</span></summary>
+        <div class="a"><p>Serve — e é justamente quem mais ganha. Sem equipe, é você quem faz atendimento, agenda, compra e cobrança. Se não tiver profissionais parceiros, é só ignorar a aba de Comissões; todo o resto funciona igual para uma pessoa só.</p></div>
+      </details>
+      <details>
+        <summary>Serve para barbearia também? <span class="plus">+</span></summary>
+        <div class="a"><p>Sim. Agenda, preços, clientes, caixa, estoque e comissões funcionam do mesmo jeito para barbearia: basta trocar os exemplos pelos seus serviços — corte, barba, acabamento e o que mais você oferecer.</p></div>
+      </details>
+      <details>
+        <summary>Como funcionam as comissões dos profissionais? <span class="plus">+</span></summary>
+        <div class="a"><p>Você define o percentual de cada profissional e lança os atendimentos na agenda. A aba Comissões soma quanto cada um fez no período e quanto deve receber, com resumo por pessoa — sem conta de cabeça e sem discussão no fim do mês.</p></div>
+      </details>
+      <details>
+        <summary>Como recebo o kit depois de pagar? <span class="plus">+</span></summary>
+        <div class="a"><p>A entrega é automática pela Hotmart: assim que o pagamento é confirmado, você recebe o acesso para baixar o arquivo no seu e-mail. No Pix, costuma ser questão de minutos.</p></div>
+      </details>
+      <details>
+        <summary>E se eu não gostar? <span class="plus">+</span></summary>
+        <div class="a"><p>Você tem 7 dias de garantia incondicional. É só solicitar o reembolso direto na Hotmart dentro do prazo e o valor volta integralmente para você.</p></div>
+      </details>
+      <details>
+        <summary>Quais as formas de pagamento? <span class="plus">+</span></summary>
+        <div class="a"><p>Pix, cartão de crédito e boleto, tudo processado pela Hotmart, a maior plataforma de produtos digitais do Brasil. Você não paga nada por mês: é pagamento único.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="final">
+  <div class="wrap">
+    <h2>Daqui a um mês, seu salão pode continuar no caderno — ou você pode saber exatamente quanto lucrou.</h2>
+    <p>O kit custa menos do que você perde em um único dia de agenda bagunçada. Organize hoje e feche o próximo mês com os números na mão.</p>
+    <a class="btn btn-cta" href="https://pay.hotmart.com/I108803886G?checkoutMode=10" target="_blank" rel="noopener" style="font-size:1.08rem;padding:18px 34px">Garantir o meu por R$ 47 <span class="arr">→</span></a>
+    <p class="price-hint" style="margin-top:16px">Preço de lançamento · depois volta para <strong>R$ 67</strong></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Kit Beleza e Estética</b> — planilhas editáveis para gestão de salões, estética e barbearias.</p>
+    <p>Este produto não substitui a orientação de um contador. Valores de exemplo exibidos na página são ilustrativos. Pagamento e entrega processados pela Hotmart.</p>
+  </div>
+</footer>
+
+<!-- sticky mobile bar -->
+<div class="sticky-bar" aria-label="Comprar">
+  <div class="sp"><span>de <s>R$ 67</s> por</span><b id="stickyPrice">R$ 47</b></div>
+  <a class="btn btn-cta" href="https://pay.hotmart.com/I108803886G?checkoutMode=10" target="_blank" rel="noopener">Quero o kit →</a>
+</div>
+
+<script>
+  function fmtMoney2(n){
+    return 'R$ ' + n.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  }
+  function fmtInt(n){ return n.toLocaleString('pt-BR'); }
+
+  // ----- Service price calculator -----
+  var custoRange = document.getElementById('custoRange');
+  var tempoRange = document.getElementById('tempoRange');
+  var horaRange = document.getElementById('horaRange');
+  var margemRange = document.getElementById('margemRange');
+
+  function updateCalc(){
+    var custo = parseInt(custoRange.value, 10);
+    var tempo = parseInt(tempoRange.value, 10);
+    var hora = parseInt(horaRange.value, 10);
+    var margem = parseInt(margemRange.value, 10);
+    var valorTempo = hora * tempo / 60;
+    var custoTotal = custo + valorTempo;
+    var preco = margem >= 100 ? custoTotal : custoTotal / (1 - margem / 100);
+    var lucro = preco - custoTotal;
+    document.getElementById('custoVal').textContent = fmtInt(custo);
+    document.getElementById('tempoVal').textContent = fmtInt(tempo);
+    document.getElementById('horaVal').textContent = fmtInt(hora);
+    document.getElementById('margemVal').textContent = fmtInt(margem);
+    document.getElementById('outCusto').textContent = fmtMoney2(custo);
+    document.getElementById('outTempo').textContent = fmtMoney2(valorTempo);
+    document.getElementById('outTotal').textContent = fmtMoney2(custoTotal);
+    document.getElementById('outLucro').textContent = fmtMoney2(lucro);
+    document.getElementById('outMes').textContent = fmtMoney2(lucro * 20);
+    document.getElementById('outPreco').textContent = fmtMoney2(preco);
+  }
+  custoRange.addEventListener('input', updateCalc);
+  tempoRange.addEventListener('input', updateCalc);
+  horaRange.addEventListener('input', updateCalc);
+  margemRange.addEventListener('input', updateCalc);
+  updateCalc();
+
+  // ----- Order bump + totals -----
+  var bump = document.getElementById('bumpCheck');
+  var totalVal = document.getElementById('totalVal');
+  var stickyPrice = document.getElementById('stickyPrice');
+  function currentTotal(){ return bump.checked ? 74 : 47; }
+  function updateTotal(){
+    var t = 'R$ ' + fmtInt(currentTotal());
+    totalVal.textContent = t;
+    stickyPrice.textContent = t;
+  }
+  bump.addEventListener('change', updateTotal);
+  updateTotal();
+</script>
+</body>
+</html>

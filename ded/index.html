@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Página de Vendas Kit DED-MG</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        /* Identidade Ecossistema Azul / Fluxo Azul — Premium Dark Mode */
+        --bg: #070c11;
+        --surface: #101a24;
+        --surface-2: #152332;
+        --ink: #f0f6f9;
+        --ink-soft: #a9bccb;
+        --line: #23374a;
+        --navy: #122635;
+        --navy-deep: #0a141d;
+        --teal: #14b8a6;
+        --teal-bright: #2dd4bf;
+        --teal-ink: #03211c;
+        --purple: #8b5cf6;
+        --purple-soft: #c4b5fd;
+        --accent: #14b8a6;
+        --accent-ink: #5eead4;
+        --accent-soft: #0c2b28;
+        --warn-soft: #3a2d10;
+        --warn-ink: #fcd34d;
+        --danger-soft: #3a1a20;
+        --danger-ink: #fda4af;
+        --input-bg: #0a1f22;
+        --cta: #14b8a6;
+        --cta-hover: #2dd4bf;
+        --shadow: 0 14px 36px rgba(0,0,0,.45);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 17px;
+        line-height: 1.55;
+      }
+      h1, h2, h3 { font-family: "Archivo", system-ui, sans-serif; line-height: 1.15; margin: 0; }
+      p { margin: 0; }
+      ::selection { background: var(--teal); color: var(--teal-ink); }
+      a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--teal-bright); outline-offset: 2px; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+      section { padding: 52px 0; }
+      section.tight { padding: 36px 0; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: linear-gradient(180deg, #0d1a24 0%, var(--bg) 100%);
+        border-bottom: 1px solid var(--line);
+        color: var(--ink);
+        padding: 30px 0 56px;
+      }
+      .hero .tagline {
+        display: inline-block;
+        background: rgba(20,184,166,.10);
+        border: 1px solid rgba(20,184,166,.38);
+        color: #99f6e4;
+        font-size: .86rem;
+        font-weight: 600;
+        padding: 7px 14px;
+        border-radius: 999px;
+        margin-bottom: 22px;
+      }
+      .hero h1 {
+        font-size: clamp(1.85rem, 6vw, 3rem);
+        font-weight: 800;
+        max-width: 20ch;
+        letter-spacing: -0.01em;
+      }
+      .hero h1 .hl { color: var(--teal-bright); }
+      .hero .sub {
+        margin-top: 18px;
+        font-size: 1.13rem;
+        color: #b8c9d6;
+        max-width: 56ch;
+      }
+      .hero .sub strong { color: #fff; }
+      .hero-cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .hero-note { font-size: .92rem; color: #8fa6b8; margin-top: 14px; }
+
+      /* Vídeo de vendas (vertical 9:16) */
+      .video-slot { margin-top: 34px; }
+      .video-frame {
+        position: relative;
+        width: min(340px, 88vw);
+        margin: 0 auto;
+        aspect-ratio: 9 / 16;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 18px 44px rgba(0,0,0,.38);
+        border: 1px solid rgba(20,184,166,.30);
+      }
+      .video-frame video {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        object-fit: contain;
+        background: #000;
+        display: block;
+      }
+      .video-caption {
+        margin-top: 14px; text-align: center;
+        font-size: .95rem; color: #b8c9d6;
+      }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 52px; padding: 13px 26px;
+        border-radius: 10px; border: 0; cursor: pointer;
+        font-family: "Archivo", sans-serif; font-weight: 700; font-size: 1.02rem;
+        text-decoration: none; text-align: center;
+      }
+      .btn-cta { background: var(--cta); color: var(--teal-ink); }
+      .btn-cta:hover { background: var(--cta-hover); }
+      .btn-ghost {
+        background: transparent; color: var(--ink);
+        border: 1.5px solid rgba(240,246,249,.35);
+      }
+      .btn-ghost:hover { border-color: var(--teal-bright); color: var(--teal-bright); }
+      .btn-block { width: 100%; }
+
+      /* Mock dashboard */
+      .mock {
+        margin-top: 38px;
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        text-align: left;
+      }
+      .mock-bar {
+        background: var(--navy);
+        color: #fff;
+        padding: 12px 18px;
+        display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      }
+      .mock-bar .t { font-family: "Archivo", sans-serif; font-weight: 700; font-size: .98rem; }
+      .mock-bar .demo { font-size: .78rem; font-weight: 700; background: #7c3aed; color: #fff; padding: 3px 10px; border-radius: 999px; }
+      .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); }
+      .kpi { background: var(--surface); padding: 16px 18px; }
+      .kpi .n { font-family: "Archivo", sans-serif; font-size: 1.7rem; font-weight: 800; color: var(--teal-bright); }
+      .kpi .l { font-size: .88rem; color: var(--ink-soft); font-weight: 600; }
+      .mock-table-wrap { overflow-x: hidden; }
+      table.audit { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      table.audit th {
+        text-align: left; padding: 10px 14px; background: var(--surface-2);
+        font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft);
+      }
+      table.audit td { padding: 10px 14px; border-top: 1px solid var(--line); }
+      .pill { display: inline-block; font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+      .pill-ok { background: var(--accent-soft); color: var(--accent-ink); }
+      .pill-div { background: var(--danger-soft); color: var(--danger-ink); }
+      .pill-wait { background: var(--warn-soft); color: var(--warn-ink); }
+      .mock-foot { padding: 12px 18px; font-size: .85rem; color: var(--ink-soft); border-top: 1px solid var(--line); }
+
+      /* ---------- Sections ---------- */
+      .sec-head { max-width: 640px; margin-bottom: 30px; }
+      .sec-head h2 { font-size: clamp(1.5rem, 4.5vw, 2.05rem); font-weight: 800; }
+      .sec-head p { margin-top: 10px; color: var(--ink-soft); font-size: 1.05rem; }
+
+      .pain-grid { display: grid; gap: 14px; }
+      .pain {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 20px; display: flex; gap: 14px; align-items: flex-start;
+      }
+      .pain .ic { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 10px; background: var(--danger-soft); display: grid; place-items: center; }
+      .pain h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+      .pain p { color: var(--ink-soft); font-size: .97rem; }
+
+      .tabs-grid { display: grid; gap: 14px; }
+      .tab-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px;
+      }
+      .tab-card .num {
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: .8rem;
+        color: var(--accent-ink); background: var(--accent-soft);
+        display: inline-block; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+      }
+      .tab-card h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 6px; }
+      .tab-card p { color: var(--ink-soft); font-size: .97rem; }
+
+      .steps { display: grid; gap: 14px; counter-reset: step; }
+      .step {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 20px; display: flex; gap: 16px; align-items: flex-start;
+      }
+      .step .n {
+        flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%;
+        background: var(--teal); color: var(--teal-ink); display: grid; place-items: center;
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.05rem;
+      }
+      .step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 3px; }
+      .step p { color: var(--ink-soft); font-size: .97rem; }
+
+      .who-grid { display: grid; gap: 14px; }
+      .who { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+      .who h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
+      .who ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+      .who li { display: flex; gap: 10px; align-items: flex-start; font-size: .99rem; }
+      .who li svg { flex: 0 0 auto; margin-top: 3px; }
+
+      /* Calculator */
+      .calc {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 24px; box-shadow: var(--shadow);
+      }
+      .calc h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+      .calc > p { color: var(--ink-soft); font-size: .97rem; margin-bottom: 18px; }
+      .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .calc fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin: 0; }
+      .calc legend { font-weight: 700; font-size: .9rem; padding: 0 6px; }
+      .calc label { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: .95rem; padding: 5px 0; }
+      .calc input[type="number"] {
+        width: 74px; min-height: 40px; padding: 6px 8px; text-align: center;
+        border: 1.5px solid rgba(20,184,166,.45); border-radius: 8px;
+        background: var(--input-bg); color: var(--ink);
+        font-size: 1rem; font-weight: 700; font-family: inherit;
+      }
+      .calc-result {
+        margin-top: 18px; background: var(--surface-2); border-radius: 10px; padding: 16px 18px;
+        display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline;
+      }
+      .calc-result .big { font-family: "Archivo", sans-serif; font-size: 1.9rem; font-weight: 800; color: var(--teal-bright); }
+      .calc-result .lbl { font-weight: 600; color: var(--ink-soft); }
+
+      /* Offer */
+      .offer-sec { background: var(--navy-deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .offer-grid { display: grid; gap: 18px; align-items: stretch; }
+      .offer-card {
+        background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px;
+        padding: 28px 24px; display: flex; flex-direction: column;
+      }
+      .offer-card.featured { border-color: var(--purple); box-shadow: var(--shadow); position: relative; }
+      .offer-card.featured .price .now { color: var(--purple-soft); }
+      .offer-badge {
+        position: absolute; top: -13px; left: 24px;
+        background: var(--purple); color: #fff; font-family: "Archivo", sans-serif;
+        font-size: .78rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      }
+      .offer-card h3 { font-size: 1.25rem; font-weight: 800; }
+      .offer-card .desc { color: var(--ink-soft); margin-top: 6px; font-size: .98rem; }
+      .offer-card ul { list-style: none; margin: 16px 0 20px; padding: 0; display: grid; gap: 8px; }
+      .offer-card li { display: flex; gap: 9px; align-items: flex-start; font-size: .97rem; }
+      .offer-card li svg { flex: 0 0 auto; margin-top: 3px; }
+      .price { margin-top: auto; }
+      .price .from { color: var(--ink-soft); text-decoration: line-through; font-size: 1.05rem; font-weight: 600; }
+      .price .now { font-family: "Archivo", sans-serif; font-size: 2.4rem; font-weight: 800; line-height: 1.05; }
+      .price .now small { font-size: 1rem; font-weight: 700; }
+      .price .cond { color: var(--ink-soft); font-size: .9rem; margin-bottom: 16px; }
+
+      .guarantee {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 26px; display: flex; gap: 20px; align-items: flex-start;
+      }
+      .guarantee .seal {
+        flex: 0 0 auto; width: 74px; height: 74px; border-radius: 50%;
+        border: 2.5px solid var(--accent); color: var(--accent-ink);
+        display: grid; place-items: center; text-align: center;
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: .8rem; line-height: 1.15;
+      }
+      .guarantee h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 5px; }
+      .guarantee p { color: var(--ink-soft); font-size: .98rem; }
+
+      details.faq {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 4px 20px; margin-bottom: 12px;
+      }
+      details.faq summary {
+        cursor: pointer; font-weight: 700; font-size: 1.02rem; padding: 14px 0;
+        min-height: 44px; display: flex; align-items: center;
+      }
+      details.faq p { color: var(--ink-soft); padding: 0 0 16px; font-size: .98rem; }
+
+      footer { padding: 34px 0 110px; color: var(--ink-soft); font-size: .9rem; }
+      footer p + p { margin-top: 8px; }
+
+      .sticky-cta {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+        background: var(--surface); border-top: 1px solid var(--line);
+        padding: 10px 16px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: flex; align-items: center; gap: 14px;
+      }
+      .sticky-cta .p { line-height: 1.15; }
+      .sticky-cta .p .a { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.25rem; }
+      .sticky-cta .p .b { font-size: .8rem; color: var(--ink-soft); text-decoration: line-through; }
+      .sticky-cta .btn { flex: 1; min-height: 50px; }
+
+      @media (min-width: 720px) {
+        .pain-grid { grid-template-columns: 1fr 1fr; }
+        .tabs-grid { grid-template-columns: 1fr 1fr 1fr; }
+        .steps { grid-template-columns: 1fr 1fr; }
+        .who-grid { grid-template-columns: 1fr 1fr; }
+        .offer-grid { grid-template-columns: 1fr 1fr; }
+        .kpis { grid-template-columns: repeat(4, 1fr); }
+        .sticky-cta { display: none; }
+        footer { padding-bottom: 40px; }
+      }
+      @media (max-width: 560px) {
+        .calc-grid { grid-template-columns: 1fr; }
+        .guarantee { flex-direction: column; }
+        table.audit { font-size: .8rem; table-layout: fixed; }
+        table.audit th { padding: 8px 8px; font-size: .68rem; white-space: normal; letter-spacing: .01em; overflow-wrap: break-word; }
+        table.audit td { padding: 8px 8px; overflow-wrap: break-word; }
+        table.audit th:nth-child(1), table.audit td:nth-child(1) { width: 21%; }
+        table.audit th:nth-child(2), table.audit td:nth-child(2) { width: 27%; }
+        table.audit th:nth-child(3), table.audit td:nth-child(3) { width: 14%; }
+        table.audit th:nth-child(4), table.audit td:nth-child(4) { width: 13%; }
+        table.audit th:nth-child(5), table.audit td:nth-child(5) { width: 25%; }
+        .pill { white-space: normal; font-size: .7rem; padding: 3px 8px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="wrap">
+        <span class="tagline">Para EEBs, diretores, vice-diretores e secretários das escolas estaduais de MG</span>
+        <h1>O fechamento do trimestre está chegando — e uma <span class="hl">divergência no DED</span> trava a escola inteira.</h1>
+        <p class="sub">O <strong>Sistema Automatizado de Auditoria DED-MG</strong> é uma planilha editável no Google Sheets que calcula <strong>exatamente quantas aulas cada professor deveria ter lançado</strong> em cada trimestre, compara com o que está no DED e aponta a divergência — com a <strong>mensagem pronta para cobrar no WhatsApp</strong>.</p>
+        <div class="hero-cta">
+          <a class="btn btn-cta buy-btn" href="https://pay.hotmart.com/M108813662J?checkoutMode=10" target="_blank" rel="noopener">Quero auditar sem contar aula na mão</a>
+          <a class="btn btn-ghost" href="#por-dentro">Ver o que vem dentro</a>
+        </div>
+        <p class="hero-note">Funciona para qualquer escola estadual de Minas Gerais, em qualquer ano letivo. Você configura o calendário uma vez e a planilha faz as contas.</p>
+
+        <!-- Vídeo de vendas -->
+        <div class="video-slot">
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" poster="assets/video-kit-ded-mg-poster.jpg" aria-label="Vídeo de apresentação do Sistema Automatizado de Auditoria DED-MG">
+              <source src="assets/video-kit-ded-mg.mp4" type="video/mp4" />
+              Seu navegador não conseguiu carregar o vídeo de apresentação.
+            </video>
+          </div>
+          <p class="video-caption">Assista: em 50 segundos, como auditar o DED sem contar aula na mão.</p>
+        </div>
+
+        <!-- Mock do dashboard (dados fictícios) -->
+        <div class="mock" aria-label="Exemplo ilustrativo do painel da planilha, com dados fictícios">
+          <div class="mock-bar">
+            <span class="t">Guia e Dashboard — Auditoria DED-MG</span>
+            <span class="demo">DEMONSTRAÇÃO · DADOS FICTÍCIOS</span>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="n">200</div><div class="l">Dias letivos validados no ano</div></div>
+            <div class="kpi"><div class="n">48</div><div class="l">Diários monitorados</div></div>
+            <div class="kpi"><div class="n">41</div><div class="l">Diários 100% fechados</div></div>
+            <div class="kpi"><div class="n">85%</div><div class="l">Conclusão geral da escola</div></div>
+          </div>
+          <div class="mock-table-wrap">
+            <table class="audit">
+              <thead>
+                <tr><th>Professor (exemplo)</th><th>Turma / Disciplina</th><th>Esperado</th><th>Lançado</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Prof.ª Exemplo A</td><td>Turma Exemplo 1 · Matemática</td><td>65</td><td>65</td><td><span class="pill pill-ok">OK — Fechado</span></td></tr>
+                <tr><td>Prof. Exemplo B</td><td>Turma Exemplo 2 · Língua Portuguesa</td><td>65</td><td>61</td><td><span class="pill pill-div">Divergência: −4 aulas</span></td></tr>
+                <tr><td>Prof.ª Exemplo C</td><td>Turma Exemplo 1 · Ciências</td><td>39</td><td>—</td><td><span class="pill pill-wait">Aguardando conferência</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mock-foot">Exemplo ilustrativo: todos os nomes, turmas e números acima são fictícios, apenas para demonstrar as fórmulas funcionando. Na sua cópia, você cadastra a sua escola.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- DOR -->
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Você reconhece essa cena na véspera do fechamento?</h2>
+          <p>A pressão da inspeção e da SRE chega junto com o prazo — e a conferência do DED vira uma maratona manual, professor por professor, data por data.</p>
+        </div>
+        <div class="pain-grid">
+          <div class="pain">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+            <div><h3>Contagem manual, aula por aula</h3><p>Conferir no calendário quantas segundas, terças e quartas letivas teve o trimestre — e multiplicar pela grade de cada professor — leva horas e sempre escapa algum detalhe.</p></div>
+          </div>
+          <div class="pain">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+            <div><h3>Sábado letivo e equivalência esquecidos</h3><p>O sábado letivo que equivale à segunda-feira, o feriado no meio da semana, o retorno do recesso: são justamente esses dias que geram lançamento em data trocada e divergência no fechamento.</p></div>
+          </div>
+          <div class="pain">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
+            <div><h3>Divergência descoberta tarde demais</h3><p>Quando a diferença aparece só no fechamento, a escola inteira fica travada até cada professor corrigir — e a cobrança vira correria, um por um, sem registro do que já foi resolvido.</p></div>
+          </div>
+          <div class="pain">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.4-.7L3 21l1.8-5.1a8.4 8.4 0 1 1 16.2-4.4z"/></svg></span>
+            <div><h3>Cobrança desgastante no WhatsApp</h3><p>Escrever a mesma cobrança para cada professor, explicando quantas aulas faltam e em qual turma, consome o tempo que você deveria usar na gestão pedagógica.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POR DENTRO -->
+    <section class="tight" id="por-dentro" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>O que vem dentro: 6 abas que trabalham por você</h2>
+          <p>Você preenche só onde a planilha pede (células destacadas). Todo o resto é fórmula automática, protegida para não desconfigurar.</p>
+        </div>
+        <div class="tabs-grid">
+          <div class="tab-card">
+            <span class="num">ABA 1</span>
+            <h3>Guia e Dashboard com KPIs</h3>
+            <p>Passo a passo para começar em minutos e o painel da escola inteira: total de turmas, diários monitorados, diários fechados, divergências e % de conclusão.</p>
+          </div>
+          <div class="tab-card">
+            <span class="num">ABA 2</span>
+            <h3>Configuração do Calendário Automático</h3>
+            <p>Você informa início e fim de cada trimestre, feriados, recessos e sábados letivos com suas equivalências. A planilha conta os dias letivos de cada dia da semana e <strong>valida os 200 dias letivos</strong> do ano.</p>
+          </div>
+          <div class="tab-card">
+            <span class="num">ABA 3</span>
+            <h3>Grade Horária por Turma</h3>
+            <p>Cadastre até 20 turmas — regular, tempo integral, ensino médio e EJA — com a grade semanal de cada uma, no padrão “Disciplina – Professor”.</p>
+          </div>
+          <div class="tab-card">
+            <span class="num">ABA 4</span>
+            <h3>Calculadora de Aulas Exatas</h3>
+            <p>Cruza a grade horária com o calendário e entrega a meta exata de aulas de cada professor, em cada turma: 1º, 2º e 3º trimestres e total anual. Sem conta na mão.</p>
+          </div>
+          <div class="tab-card">
+            <span class="num">ABA 5</span>
+            <h3>Auditoria com mensagem pronta para WhatsApp</h3>
+            <p>Digite o que está lançado no DED e a planilha mostra a diferença e o status de cada diário. Havendo divergência, ela <strong>gera o texto pronto</strong> — educado e objetivo, com nome, turma, disciplina e a diferença exata — para copiar e colar no WhatsApp do professor.</p>
+          </div>
+          <div class="tab-card">
+            <span class="num">ABA 6</span>
+            <h3>Diário de Correções</h3>
+            <p>Registro fino dos erros de data específica — aula faltando, data trocada, sábado letivo ausente — com a orientação detalhada para o professor, a data da comunicação e o status da correção.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULADORA DEMO -->
+    <section class="tight">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Teste agora a conta que a planilha faz sozinha</h2>
+          <p>Esta é a lógica da Calculadora de Aulas Exatas: aulas semanais de um professor × dias letivos de cada dia da semana no trimestre. Altere os números e veja a meta mudar.</p>
+        </div>
+        <div class="calc">
+          <h3>Meta de aulas de um professor no trimestre</h3>
+          <p>Exemplo fictício: um professor com aulas de segunda a sexta em uma turma. Na planilha completa, isso é calculado para todos os professores e turmas de uma vez, nos 3 trimestres.</p>
+          <div class="calc-grid">
+            <fieldset>
+              <legend>Aulas por semana (por dia)</legend>
+              <label>Segunda-feira <input type="number" id="a-seg" min="0" max="10" value="2" /></label>
+              <label>Terça-feira <input type="number" id="a-ter" min="0" max="10" value="1" /></label>
+              <label>Quarta-feira <input type="number" id="a-qua" min="0" max="10" value="2" /></label>
+              <label>Quinta-feira <input type="number" id="a-qui" min="0" max="10" value="0" /></label>
+              <label>Sexta-feira <input type="number" id="a-sex" min="0" max="10" value="0" /></label>
+            </fieldset>
+            <fieldset>
+              <legend>Dias letivos no trimestre (por dia)</legend>
+              <label>Segundas letivas <input type="number" id="d-seg" min="0" max="30" value="13" /></label>
+              <label>Terças letivas <input type="number" id="d-ter" min="0" max="30" value="13" /></label>
+              <label>Quartas letivas <input type="number" id="d-qua" min="0" max="30" value="13" /></label>
+              <label>Quintas letivas <input type="number" id="d-qui" min="0" max="30" value="13" /></label>
+              <label>Sextas letivas <input type="number" id="d-sex" min="0" max="30" value="13" /></label>
+            </fieldset>
+          </div>
+          <div class="calc-result">
+            <span><span class="big" id="calc-total">65</span> <span class="lbl">aulas esperadas no trimestre</span></span>
+            <span class="lbl" id="calc-detail">26 (seg) + 13 (ter) + 26 (qua) + 0 (qui) + 0 (sex)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="tight">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Como funciona, em 4 passos</h2>
+          <p>A configuração é feita uma vez por ano letivo. Depois, a auditoria de cada trimestre é só conferir e cobrar.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="n">1</span><div><h3>Configure o calendário do ano</h3><p>Na aba de configuração, informe as datas dos 3 trimestres, os feriados e recessos e os sábados letivos com equivalência. A planilha valida os 200 dias letivos.</p></div></div>
+          <div class="step"><span class="n">2</span><div><h3>Cadastre as turmas e a grade</h3><p>Registre as turmas da sua escola e a grade horária semanal de cada uma. Serve para regular, integral, ensino médio e EJA.</p></div></div>
+          <div class="step"><span class="n">3</span><div><h3>Receba as metas exatas</h3><p>A calculadora cruza grade × calendário e mostra quantas aulas cada professor deve lançar por trimestre e no ano — sem você fazer nenhuma conta.</p></div></div>
+          <div class="step"><span class="n">4</span><div><h3>Audite e cobre com um clique</h3><p>Lance o que está no DED, veja quem está OK e quem está com divergência, copie a mensagem pronta e envie no WhatsApp. Registre a correção no Diário de Correções.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARA QUEM É -->
+    <section class="tight">
+      <div class="wrap">
+        <div class="who-grid">
+          <div class="who">
+            <h3>É para você se…</h3>
+            <ul>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Você é <strong>EEB, diretor, vice-diretor ou secretário</strong> de escola estadual de Minas Gerais.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Você confere lançamentos no <strong>DED-MG</strong> antes do fechamento de cada trimestre.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Sua escola está em <strong>qualquer uma das 47 SREs</strong> — a planilha é genérica e você configura com o calendário da sua escola.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Você quer usar a mesma estrutura <strong>ano após ano</strong>, só trocando as datas do calendário.</span></li>
+            </ul>
+          </div>
+          <div class="who">
+            <h3>Não é para você se…</h3>
+            <ul>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Sua escola é municipal ou particular e não usa o DED-MG da rede estadual mineira.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Você procura um sistema que lance as aulas automaticamente dentro do DED — a planilha audita e aponta divergências; o lançamento continua sendo feito no DED.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Você não tem acesso ao Google Sheets (a planilha é editável na sua conta Google, gratuita).</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFERTA -->
+    <section class="offer-sec" id="oferta">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Escolha como começar</h2>
+          <p>Preço de lançamento por tempo limitado. Pagamento único, sem mensalidade — a planilha é sua para usar em todos os anos letivos.</p>
+        </div>
+        <div class="offer-grid">
+          <div class="offer-card">
+            <h3>Kit DED-MG</h3>
+            <p class="desc">O Sistema Automatizado de Auditoria DED-MG completo, com as 6 abas.</p>
+            <ul>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Guia e Dashboard com KPIs da escola</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Calendário automático com validação dos 200 dias letivos</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Grade horária para até 20 turmas</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Calculadora de aulas exatas por professor e trimestre</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Auditoria com mensagem pronta para WhatsApp</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Diário de Correções + exemplos fictícios para aprender as fórmulas</span></li>
+            </ul>
+            <div class="price">
+              <div class="from">De R$ 67</div>
+              <div class="now"><small>por</small> R$ 47</div>
+              <p class="cond">Preço de lançamento · pagamento único</p>
+              <a class="btn btn-cta btn-block buy-btn" href="https://pay.hotmart.com/M108813662J?checkoutMode=10" target="_blank" rel="noopener">Quero o Kit DED-MG</a>
+            </div>
+          </div>
+
+          <div class="offer-card featured">
+            <span class="offer-badge">MAIS COMPLETO</span>
+            <h3>Combo EEB Completo</h3>
+            <p class="desc">Kit DED-MG + Kit Gestão Ágil e Modelos Editáveis de PDI — Padrão SEE/MG. As duas frentes que mais tomam tempo do EEB: fechamento do DED e PDIs em dia com o CREI.</p>
+            <ul>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Tudo do Kit DED-MG</strong> (as 6 abas de auditoria)</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Painel de Controle de PDIs</strong> com KPIs, status por estudante e cobrança pronta para WhatsApp</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Modelo de PDI completo e preenchido</strong> (exemplo 100% fictício), na estrutura cobrada pelo CREI, com tabelas formatadas e travadas</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Banco de frases e adequações por perfil e por área do conhecimento (CRMG)</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Os dois kits juntos por menos que a soma dos valores individuais (R$ 164)</span></li>
+            </ul>
+            <div class="price">
+              <div class="from">De R$ 164</div>
+              <div class="now"><small>por</small> R$ 127</div>
+              <p class="cond">Pagamento único · os dois produtos</p>
+              <a class="btn btn-cta btn-block buy-btn" href="https://pay.hotmart.com/M108813662J?checkoutMode=10" target="_blank" rel="noopener">Quero o Combo EEB Completo</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="guarantee" style="margin-top:26px">
+          <div class="seal">7<br />DIAS</div>
+          <div>
+            <h3>Garantia incondicional de 7 dias</h3>
+            <p>Você tem 7 dias a partir da compra para abrir a planilha, configurar o seu calendário e testar a auditoria com a sua escola. Se não for para você, basta solicitar o reembolso dentro do prazo pela Hotmart — sem burocracia e sem perguntas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Perguntas frequentes</h2>
+        </div>
+        <details class="faq">
+          <summary>Funciona para a minha escola e para o próximo ano letivo?</summary>
+          <p>Sim. A planilha é genérica para qualquer escola estadual de Minas Gerais — de qualquer uma das 47 SREs — e para qualquer ano. Você configura as datas dos trimestres, feriados, recessos e sábados letivos do seu calendário, cadastra suas turmas e a grade, e ela calcula tudo a partir daí.</p>
+        </details>
+        <details class="faq">
+          <summary>Preciso saber mexer em planilhas ou em fórmulas?</summary>
+          <p>Não. As células que você deve preencher vêm destacadas e as células com fórmulas são automáticas. A primeira aba é um guia passo a passo, e a planilha traz exemplos fictícios preenchidos só para você ver as fórmulas funcionando antes de apagar e colocar os dados da sua escola.</p>
+        </details>
+        <details class="faq">
+          <summary>Como a planilha trata sábado letivo e feriados?</summary>
+          <p>Na aba de configuração você lista os feriados e recessos e cadastra cada sábado letivo informando a qual dia da semana ele equivale (segunda, terça, quarta, quinta ou sexta). O motor de cálculo usa essas informações para contar os dias letivos certos de cada dia da semana, por trimestre, e valida o total de 200 dias letivos no ano.</p>
+        </details>
+        <details class="faq">
+          <summary>Os exemplos que vêm na planilha são de uma escola real?</summary>
+          <p>Não. Todos os exemplos são fictícios, criados apenas para demonstrar as fórmulas. Nenhum dado real de estudante, professor ou escola acompanha o produto — você apaga os exemplos e preenche com os dados da sua escola.</p>
+        </details>
+        <details class="faq">
+          <summary>A planilha lança as aulas dentro do DED por mim?</summary>
+          <p>Não — e é importante deixar isso claro. Ela é uma ferramenta de auditoria: calcula a meta exata, compara com o que você informa que está lançado no DED, aponta a divergência e gera a mensagem de cobrança. O lançamento e a correção continuam sendo feitos dentro do próprio DED-MG.</p>
+        </details>
+        <details class="faq">
+          <summary>Como faço para comprar?</summary>
+          <p>Clique em qualquer botão de compra desta página: você será direcionado ao checkout oficial da Hotmart, com pagamento seguro e acesso liberado após a confirmação do pagamento. E você conta com a garantia incondicional de 7 dias.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <p><strong>Sistema Automatizado de Auditoria DED-MG — Matriz Comercial.</strong> Planilha editável no Google Sheets para auditoria de lançamentos no Diário Eletrônico Digital (DED-MG) das escolas estaduais de Minas Gerais.</p>
+        <p>Produto digital independente, sem vínculo com a SEE/MG. Todos os exemplos exibidos nesta página e na planilha são fictícios. Google Sheets é marca do Google; WhatsApp é marca da Meta.</p>
+      </div>
+    </footer>
+
+    <!-- Sticky CTA (mobile) -->
+    <div class="sticky-cta">
+      <div class="p"><div class="b">De R$ 67</div><div class="a">R$ 47</div></div>
+      <a class="btn btn-cta buy-btn" href="https://pay.hotmart.com/M108813662J?checkoutMode=10" target="_blank" rel="noopener">Quero o Kit DED-MG</a>
+    </div>
+
+    <script>
+      (function () {
+        // --- Calculadora demonstrativa de aulas exatas ---
+        var days = ["seg", "ter", "qua", "qui", "sex"];
+        var labels = { seg: "seg", ter: "ter", qua: "qua", qui: "qui", sex: "sex" };
+        function num(id) {
+          var el = document.getElementById(id);
+          var v = parseInt(el.value, 10);
+          if (isNaN(v) || v < 0) v = 0;
+          return v;
+        }
+        function calc() {
+          var total = 0, parts = [];
+          days.forEach(function (d) {
+            var p = num("a-" + d) * num("d-" + d);
+            total += p;
+            parts.push(p + " (" + labels[d] + ")");
+          });
+          document.getElementById("calc-total").textContent = total;
+          document.getElementById("calc-detail").textContent = parts.join(" + ");
+        }
+        days.forEach(function (d) {
+          ["a-", "d-"].forEach(function (prefix) {
+            document.getElementById(prefix + d).addEventListener("input", calc);
+          });
+        });
+        calc();
+      })();
+    </script>
+  </body>
+</html>

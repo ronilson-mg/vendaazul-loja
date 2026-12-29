@@ -95,3 +95,4 @@ h1,h2{background:linear-gradient(90deg,var(--gelo),#99f6e4,var(--gelo),#ddd6fe);
 #guias .ebook-item .cover-art{flex:0 0 150px;width:150px;max-width:150px;min-height:210px}
 #guias .ebook-item{padding:18px}
 @media(max-width:560px){#guias .ebook-item .cover-art{flex-basis:96px;width:96px;max-width:96px;min-height:150px}}
+#guias .ebook-item>*:nth-child(2){display:none}

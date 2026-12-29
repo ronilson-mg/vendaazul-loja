@@ -77,3 +77,6 @@ h1,h2{background:linear-gradient(90deg,var(--gelo),#99f6e4,var(--gelo),#ddd6fe);
 .card,.ebook-item,.plan,.cat-card{border-radius:20px}
 .card:hover,.ebook-item:hover,.plan:hover{box-shadow:0 24px 55px #000b,0 0 34px #14e0c844}
 .btn{animation:vaPulse 3s ease-in-out infinite}
+
+.va-fabs{flex-direction:row;flex-wrap:wrap;max-width:min(520px,72vw);gap:7px}.va-fabs button{padding:8px 13px;font-size:.86rem}
+

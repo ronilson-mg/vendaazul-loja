@@ -56,3 +56,16 @@ fix('Pack de Contratos e Orçamentos','📝🤝','Profissional e seguro','modelo
 fix('Combo EEB Completo','🎓🏆','Rotina completa','DED-MG + PDI juntos');
 fix('Kit Inglês — Aprenda Sozinho','🇬🇧💬','Inglês sozinho','mapa A1–C1 e vocabulário');
 })();
+/* Botão Vídeo alternando: 1º clique vídeo principal, 2º vídeo SaaS, e assim por diante */
+(()=>{const $$=s=>[...document.querySelectorAll(s)];
+const btn=document.querySelector('.va-fabs button[data-go="video"]');if(!btn)return;
+const vids=$$('video');const first=document.getElementById('video')||vids[0];
+const saasHead=$$('h2,h3').find(h=>h.textContent.includes('50 segundos'));
+const second=saasHead||vids[1];if(!first||!second)return;
+let next=0;const labels=['▶ Vídeo principal','▶ Vídeo SaaS ↓'];
+const setLabel=()=>{btn.textContent=labels[next];btn.title=next===0?'Ir ao primeiro vídeo (apresentação da loja). Clique de novo para o vídeo do SaaS.':'Ir ao vídeo do SaaS (Fluxo Azul, embaixo). Clique de novo para voltar ao primeiro vídeo.';btn.setAttribute('aria-label',btn.title);};
+setLabel();
+const clone=btn.cloneNode(true);btn.replaceWith(clone);
+const goEl=(el,hash)=>{const tour=document.querySelector('.va-tour');if(tour)tour.hidden=true;const y=Math.max(0,el.getBoundingClientRect().top+window.scrollY-64);window.scrollTo({top:y,behavior:'smooth'});history.replaceState(null,'','#'+hash);setTimeout(()=>{if(Math.abs(window.scrollY-y)>140)window.scrollTo(0,y);},750);setTimeout(()=>{if(Math.abs(window.scrollY-y)>140)window.scrollTo(0,y);},1500);};
+clone.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();if(next===0){goEl(first,'video');next=1;}else{goEl(second,'video-saas');next=0;}clone.textContent=labels[next];clone.title=next===0?'Ir ao primeiro vídeo (apresentação da loja). Clique de novo para o vídeo do SaaS.':'Ir ao vídeo do SaaS (Fluxo Azul, embaixo). Clique de novo para voltar ao primeiro vídeo.';clone.setAttribute('aria-label',clone.title);});
+})();

@@ -28,3 +28,52 @@ img{transition:transform .45s ease}
 .sec-head h2{background:linear-gradient(90deg,#fff,#9beef2 55%,#ffd60a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .plan.featured{box-shadow:0 0 0 1px rgba(255,214,10,.45),0 24px 60px rgba(124,58,237,.25)}
 @media (prefers-reduced-motion:reduce){.card:hover,.ebook-item:hover,.cat-card:hover,.plan:hover,.module:hover,.video-frame:hover,.btn:hover,.wa-float:hover{transform:none}}
+/* === Venda Azul realmente animada: grafite/turquesa/branco gelo/roxo === */
+:root{--grafite:#171a21;--turq:#14e0c8;--gelo:#eef7f7;--roxo:#8b5cf6}
+body{background:linear-gradient(120deg,#10131a,var(--grafite) 45%,#1d1830 80%,#0d2b2e);background-size:220% 220%;animation:vaBg 16s ease infinite;color:var(--gelo)}
+@keyframes vaBg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.va-marquee{overflow:hidden;background:linear-gradient(90deg,var(--roxo),#0b8f83,var(--turq),var(--roxo));background-size:200% 100%;animation:vaBg 8s linear infinite;color:#fff;font-weight:800;letter-spacing:.06em;padding:9px 0;position:relative;z-index:60}
+.va-track{display:flex;width:max-content;animation:vaMq 26s linear infinite}.va-marquee:hover .va-track{animation-play-state:paused}
+.va-track span{white-space:nowrap;padding-right:12px;text-shadow:0 1px 8px #0008}
+@keyframes vaMq{to{transform:translateX(-50%)}}
+.va-covers{padding:38px 0 10px;text-align:center;overflow:hidden}
+.va-covers-title{font-size:clamp(1.5rem,4vw,2.4rem);color:var(--gelo)}.va-covers-title span{background:linear-gradient(90deg,var(--turq),#c4b5fd,var(--turq));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vaBg 5s linear infinite}
+.va-rail{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.va-rail-track{display:flex;gap:20px;width:max-content;padding:22px 10px;animation:vaMq 42s linear infinite}.va-rail:hover .va-rail-track{animation-play-state:paused}
+.va-cover{background:#ffffff10;border:1px solid #14e0c855;border-radius:18px;padding:10px;width:190px;color:var(--gelo);cursor:pointer;animation:vaFloat 3.6s ease-in-out infinite;animation-delay:var(--d,0s);box-shadow:0 14px 34px #0009}
+.va-cover img{width:100%;height:150px;object-fit:cover;border-radius:12px;display:block}
+.va-cover span{display:block;margin-top:9px;font-weight:700;font-size:.86rem;line-height:1.25}
+.va-cover:hover{border-color:var(--roxo);filter:brightness(1.15)}
+@keyframes vaFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1.2deg)}}
+article img[alt^="Capa"],img[alt^="Capa"]{animation:vaFloat 4.4s ease-in-out infinite;box-shadow:0 16px 38px #000a,0 0 0 1px #14e0c844}
+article:nth-of-type(odd) img[alt^="Capa"]{animation-delay:1.1s}article:nth-of-type(3n) img[alt^="Capa"]{animation-delay:2s}
+.va-demo{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:26px auto 6px;max-width:900px}
+.va-demo>div{background:linear-gradient(145deg,#ffffff14,#8b5cf622);border:1px solid #14e0c866;border-radius:16px;padding:14px 18px;min-width:190px;animation:vaFloat 3.8s ease-in-out infinite;box-shadow:0 12px 30px #0008}
+.va-demo>div:nth-child(2){animation-delay:.7s}.va-demo>div:nth-child(3){animation-delay:1.4s}
+.va-sheet i{display:block;height:9px;border-radius:99px;margin:8px 0;background:linear-gradient(90deg,var(--turq),var(--roxo));width:var(--w);animation:vaBar 2.4s ease-in-out infinite alternate}
+@keyframes vaBar{from{transform:scaleX(.55);transform-origin:left}to{transform:scaleX(1)}}
+.va-book{transform-origin:left center}.va-fabs{position:fixed;left:14px;bottom:14px;z-index:90;display:flex;flex-direction:column;gap:9px}
+.va-fabs button{border:1px solid #ffffff55;border-radius:999px;padding:11px 16px;font-weight:800;color:#06231f;background:linear-gradient(90deg,var(--turq),#a7f3ea);box-shadow:0 10px 26px #000a;cursor:pointer;animation:vaPulse 2.6s ease-in-out infinite;text-align:left}
+.va-fabs button:nth-child(even){background:linear-gradient(90deg,var(--roxo),#c4b5fd);color:#fff;animation-delay:.8s}
+.va-fabs button:hover{transform:translateX(5px) scale(1.05);filter:brightness(1.12)}
+@keyframes vaPulse{0%,100%{box-shadow:0 10px 26px #000a,0 0 0 0 #14e0c866}50%{box-shadow:0 14px 32px #000a,0 0 0 9px #14e0c800}}
+.va-tour{position:fixed;right:16px;bottom:92px;z-index:95;width:min(340px,calc(100vw - 32px));background:linear-gradient(160deg,#20242f,#2a2145);color:var(--gelo);border:1px solid var(--turq);border-radius:20px;padding:20px;box-shadow:0 24px 60px #000c;animation:vaPop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes vaPop{from{opacity:0;transform:translateY(26px) scale(.92)}to{opacity:1;transform:none}}
+.va-tour h3{margin:6px 0}.va-tour small{color:var(--turq);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.va-x{position:absolute;top:8px;right:12px;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+.va-bar{height:8px;background:#ffffff22;border-radius:99px;overflow:hidden;margin:14px 0}.va-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--turq),var(--roxo));transition:width .5s ease}
+.va-tour-btns{display:flex;justify-content:space-between;gap:10px}.va-tour-btns button{border:0;border-radius:999px;padding:10px 15px;font-weight:800;cursor:pointer;background:#ffffff1c;color:#fff}.va-tour-btns .va-next{background:linear-gradient(90deg,var(--turq),var(--roxo));color:#fff}
+.va-spot{outline:3px solid var(--turq);outline-offset:-3px;border-radius:18px;animation:vaSpot 1.4s ease-in-out infinite}
+@keyframes vaSpot{50%{outline-color:var(--roxo);box-shadow:0 0 44px #8b5cf677}}
+.va-reveal{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .8s ease var(--d,0s),transform .8s cubic-bezier(.2,.9,.3,1.2) var(--d,0s)}
+.va-reveal.va-in{opacity:1;transform:none}
+.va-video,video{border-radius:20px;box-shadow:0 0 0 2px #14e0c877,0 22px 55px #000b,0 0 44px #8b5cf655;animation:vaGlow2 3s ease-in-out infinite}
+@keyframes vaGlow2{50%{box-shadow:0 0 0 2px #8b5cf6aa,0 22px 55px #000b,0 0 60px #14e0c866}}
+h1,h2{background:linear-gradient(90deg,var(--gelo),#99f6e4,var(--gelo),#ddd6fe);background-size:220%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vaBg 9s linear infinite}
+@media(max-width:640px){.va-fabs{left:8px;bottom:8px;gap:6px}.va-fabs button{padding:8px 11px;font-size:.8rem}.va-cover{width:150px}.va-cover img{height:118px}.va-tour{bottom:76px}}
+.cover-art{animation:vaFloat 4.6s ease-in-out infinite;box-shadow:0 16px 38px #000a,0 0 0 1px #14e0c844}
+.card:nth-child(odd) .cover-art,.ebook-item:nth-child(odd) .cover-art{animation-delay:1.2s}
+.va-cover .cover-art{height:150px;min-height:150px;border-radius:12px;overflow:hidden;text-align:left}
+.card,.ebook-item,.plan,.cat-card{border-radius:20px}
+.card:hover,.ebook-item:hover,.plan:hover{box-shadow:0 24px 55px #000b,0 0 34px #14e0c844}
+.btn{animation:vaPulse 3s ease-in-out infinite}

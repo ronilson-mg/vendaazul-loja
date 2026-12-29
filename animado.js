@@ -42,3 +42,17 @@ const scenes=[[/MEI/i,'🧾📈','Negócio organizado','financeiro, preço e age
 const cards=[...new Set($$('#kits article, article.card, .ebook-item, .plan'))];
 cards.forEach(card=>{if(card.querySelector('.va-illus'))return;const txt=card.textContent||'';const s=scenes.find(x=>x[0].test(txt))||['✨📊','Pronto para usar','acesso imediato'];const isPlan=card.classList.contains('plan');const d=document.createElement('div');d.className='va-illus';d.setAttribute('role','img');d.setAttribute('aria-label','Ilustração: '+s[2]);d.innerHTML='<span class="badge">'+(isPlan?'14 dias grátis':'acesso imediato ✓')+'</span><span class="ico">'+s[1]+'</span><span class="cap">'+s[2]+'</span><span class="sub">'+s[3]+'</span><span class="bars"><i></i><i></i><i></i><i></i><i></i></span>';const cover=card.querySelector('.cover-art');if(cover&&cover.parentNode===card)cover.after(d);else card.prepend(d);});
 })();
+/* Âncoras reais: kits=produtos, topo=inicio, vídeo/como-funciona/faq */
+(()=>{const $$=s=>[...document.querySelectorAll(s)];
+const alias=(id,el)=>{if(!el||document.getElementById(id))return;const a=document.createElement('span');a.id=id;a.style.cssText='display:block;position:relative;top:-70px;visibility:hidden';el.parentNode.insertBefore(a,el);};
+const byHeading=t=>$$('h1,h2,h3').find(h=>h.textContent.trim().startsWith(t));
+alias('inicio',document.querySelector('main'));
+alias('kits',document.getElementById('produtos')||byHeading('Kits completos'));
+alias('video',byHeading('Veja tudo')||document.querySelector('video'));
+alias('como-funciona',byHeading('Como funciona a compra'));
+alias('faq',byHeading('Perguntas frequentes'));
+const fix=(title,ico,cap,sub)=>{const h=$$('h3').find(x=>x.textContent.trim()===title);const card=h&&h.closest('article,.ebook-item,.plan');const d=card&&card.querySelector('.va-illus');if(!d)return;d.setAttribute('aria-label','Ilustração: '+cap);d.querySelector('.ico').textContent=ico;d.querySelector('.cap').textContent=cap;d.querySelector('.sub').textContent=sub;};
+fix('Pack de Contratos e Orçamentos','📝🤝','Profissional e seguro','modelos prontos para enviar');
+fix('Combo EEB Completo','🎓🏆','Rotina completa','DED-MG + PDI juntos');
+fix('Kit Inglês — Aprenda Sozinho','🇬🇧💬','Inglês sozinho','mapa A1–C1 e vocabulário');
+})();

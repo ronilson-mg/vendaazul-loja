@@ -62,7 +62,7 @@ const btn=document.querySelector('.va-fabs button[data-go="video"]');if(!btn)ret
 const vids=$$('video');const first=document.getElementById('video')||vids[0];
 const saasHead=$$('h2,h3').find(h=>h.textContent.includes('50 segundos'));
 const second=saasHead||vids[1];if(!first||!second)return;
-let next=0;const labels=['▶ Vídeo principal','▶ Vídeo SaaS ↓'];
+let next=0;const labels=['▶ Vídeo','▶ Vídeo SaaS ↓'];
 const setLabel=()=>{btn.textContent=labels[next];btn.title=next===0?'Ir ao primeiro vídeo (apresentação da loja). Clique de novo para o vídeo do SaaS.':'Ir ao vídeo do SaaS (Fluxo Azul, embaixo). Clique de novo para voltar ao primeiro vídeo.';btn.setAttribute('aria-label',btn.title);};
 setLabel();
 const clone=btn.cloneNode(true);btn.replaceWith(clone);

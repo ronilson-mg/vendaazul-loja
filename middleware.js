@@ -6,7 +6,8 @@ const PASTAS = {
   'ingles.vendaazul.com.br': 'ingles',
   'concurseiro.vendaazul.com.br': 'concurseiro',
   'financas.vendaazul.com.br': 'financas',
-  'gratis.vendaazul.com.br': 'gratis'
+  'gratis.vendaazul.com.br': 'gratis',
+  'checklist.vendaazul.com.br': 'gratis'
 };
 
 export default function middleware(request) {
